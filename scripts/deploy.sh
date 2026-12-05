@@ -15,7 +15,7 @@ for host in "${hosts[@]}"; do
   dir=.out/$host
   [ -f "$dir/index.html" ] || { echo "없음: $dir (먼저 node scripts/build.mjs)"; exit 1; }
   echo "== $host → $p"
-  (cd "$dir" && npx -y vercel@latest link --yes --project "$p" --scope "$SCOPE" "${AUTH[@]}" >/dev/null \
-    && npx -y vercel@latest git disconnect --yes --scope "$SCOPE" "${AUTH[@]}" >/dev/null 2>&1 || true)
-  (cd "$dir" && npx -y vercel@latest deploy --prod --yes --scope "$SCOPE" "${AUTH[@]}")
+  (cd "$dir" && npx -y vercel@latest link --yes --project "$p" --scope "$SCOPE" ${AUTH[@]+"${AUTH[@]}"} >/dev/null \
+    && npx -y vercel@latest git disconnect --yes --scope "$SCOPE" ${AUTH[@]+"${AUTH[@]}"} >/dev/null 2>&1 || true)
+  (cd "$dir" && npx -y vercel@latest deploy --prod --yes --scope "$SCOPE" ${AUTH[@]+"${AUTH[@]}"})
 done
