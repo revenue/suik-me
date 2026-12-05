@@ -39,8 +39,10 @@ if (want('suik.me')) {
   // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({
     redirects: [
-      { source: '/:section(posts|about|contact|privacy|terms|projects)/:rest*', destination: 'https://mac.suik.me/:section/:rest*', permanent: true },
-      { source: '/:file(rss.xml|sitemap-index.xml|sitemap-0.xml)', destination: 'https://mac.suik.me/:file', permanent: true },
+      // :rest(.*) 는 끝 슬래시까지 받는다 (/posts/git-undo/ 처럼). :rest* 는 끝 슬래시 경로를 놓쳐 404가 났다.
+      { source: '/:section(posts|about|contact|privacy|terms|projects)', destination: 'https://mac.suik.me/:section/', statusCode: 301 },
+      { source: '/:section(posts|about|contact|privacy|terms|projects)/:rest(.*)', destination: 'https://mac.suik.me/:section/:rest', statusCode: 301 },
+      { source: '/:file(rss.xml|sitemap-index.xml|sitemap-0.xml)', destination: 'https://mac.suik.me/:file', statusCode: 301 },
     ],
   }, null, 2));
   console.log('✓ suik.me');
