@@ -3,18 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>suik.me — 놀이와 도구를 만드는 작은 실험실</title>
-<meta name="description" content="suik.me에서 만든 웹 게임과 서비스 모음. 날셈 생활계산기, 겜토리 보드게임, Rust &amp; Shine, Color Stroke, 한붓그리기 퍼즐을 한곳에서 둘러보세요.">
+<title>suik.me | 가입 없이 바로 여는 무료 웹 게임과 생활 도구</title>
+<meta name="description" content="윷놀이 보드게임 겜토리, 색 한붓그리기 퍼즐 Color Stroke, 녹 벗기기 게임 Rust &amp; Shine, 한붓 논리 퍼즐, 나이·음력 생활계산기 날셈. 모두 무료로 브라우저에서 바로 열립니다.">
 <link rel="canonical" href="https://suik.me/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://suik.me/">
-<meta property="og:title" content="suik.me — 놀이와 도구를 만드는 작은 실험실">
-<meta property="og:description" content="웹 게임과 생활 도구를 서브도메인마다 하나씩 만들고 있습니다.">
+<meta property="og:title" content="suik.me | 무료 웹 게임과 생활 도구">
+<meta property="og:description" content="윷놀이, 한붓그리기 퍼즐, 녹 벗기기 게임, 생활계산기. 가입도 설치도 없이 브라우저에서 바로.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="suik.me">
 <meta property="og:image" content="https://suik.me/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b10">
 <meta name="google-adsense-account" content="ca-pub-2298882938781262">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!--@ld-->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7V7PNG5749"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-7V7PNG5749",{content_group:"suik_root"});</script>
 <style>
@@ -51,6 +54,12 @@ nav.top .links a:hover{opacity:1}
 .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(8deg);animation:rise 1s var(--ease) forwards}
 .hero h1 .dot{color:var(--c-color)}
 .hero p{margin:22px auto 0;max-width:34em;color:var(--mute);font-size:clamp(15px,1.6vw,19px);line-height:1.6;opacity:0;animation:fade 1s .9s forwards}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px auto 0;max-width:760px;pointer-events:auto;opacity:0;animation:fade 1s 1.2s forwards}
+.quick a{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;background:rgba(18,18,25,.72);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:700;font-size:15px;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.quick a i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.quick a small{font-weight:500;font-size:12.5px;color:var(--mute)}
+.quick a:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(18,18,25,.92)}
+@media(max-width:640px){.quick a small{display:none}}
 .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
 .scroll-hint i{display:block;width:1px;height:42px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s infinite}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -152,13 +161,14 @@ footer a:hover{color:var(--ink)}
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <h1 id="wordmark" aria-label="suik.me">suik<span class="dot">.</span>me</h1>
-    <p>놀이와 생활 도구를 만드는 작은 실험실.<br>서브도메인마다 하나씩, 바로 열어서 써 보고 플레이할 수 있어요.</p>
+    <p><strong style="color:var(--ink);font-weight:700">가입도 설치도 없이, 지금 바로 여는 웹 게임과 생활 도구.</strong><br>윷놀이 보드게임, 한붓그리기 퍼즐, 녹 벗기기 게임, 나이·음력 계산기까지 모두 무료예요.</p>
+    <nav class="quick" aria-label="바로 가기"><!--@quick--></nav>
   </div>
   <div class="scroll-hint">Scroll<i></i></div>
 </header>
 
 <div class="marquee" aria-hidden="true">
-  <div class="track" id="marquee"></div>
+  <div class="track" id="marquee"><!--@marquee--></div>
 </div>
 
 <section class="intro">
@@ -166,13 +176,15 @@ footer a:hover{color:var(--ink)}
   <h2>함께 할 수 있는 미니 게임으로.<br><em>가족, 친구와</em> 함께 시간을 보내세요.</h2>
 </section>
 
-<main class="work" id="work"></main>
+<main class="work" id="work">
+<!--@work-->
+</main>
 
-<nav class="rail" id="rail" aria-label="프로젝트 바로가기"></nav>
+<nav class="rail" id="rail" aria-label="프로젝트 바로가기"><!--@rail--></nav>
 
 <section class="index" id="index">
-  <h2>모든 주소</h2>
-  <div class="rows" id="rows"></div>
+  <h2>바로 가기</h2>
+  <div class="rows" id="rows"><!--@rows--></div>
 </section>
 
 <footer>
@@ -186,56 +198,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DPR = Math.min(devicePixelRatio || 1, 2);
 const scenes = [];
 
-const P = [
-  { id:'nalsem', name:'날셈', en:'Nalsem', host:'nalsem.suik.me', url:'https://nalsem.suik.me/', color:'#3d8bff', kind:'생활계산기 · 웹 서비스',
-    desc:'만 나이, D-day, 음력 변환, 띠와 공휴일, 맞벌이 연말정산 몰아주기까지. 계산은 모두 브라우저 안에서 끝나서 입력한 숫자가 어디로도 가지 않아요.',
-    tags:['계산기 34개','음력 1000~2050년','연말정산 2026 귀속'], cta:'계산하러 가기' },
-  { id:'gamtori', name:'겜토리', en:'Gamtori', host:'gamtori.suik.me', url:'https://gamtori.suik.me/', color:'#ff9f2e', kind:'보드게임 · 웹 게임',
-    desc:'전통 규칙 윷놀이, 주사위 두 개로 겨루는 등불 레이스, AI와 붙는 30단계 모험 길. 혼자서도, 한 기기로 둘이서도 즐겨요.',
-    tags:['윷놀이','등불 레이스','10개 언어'], cta:'윷 던지러 가기' },
-  { id:'rust', name:'Rust & Shine', en:'Rust & Shine', host:'rustshine.suik.me', url:'https://rustshine.suik.me/', color:'#e0612b', kind:'녹 벗기기 방치형 · 웹 게임',
-    desc:'누른 채 문지르면 녹이 벗겨지고 반짝이는 금속이 드러나요. 번 돈으로 도구를 키워 시골 차고의 트럭부터 우주 격납고까지 복원합니다.',
-    tags:['물건 30개','장소 6곳','오프라인 수익 2시간'], cta:'문지르러 가기' },
-  { id:'color', name:'Color Stroke', en:'Color Stroke', host:'colorstroke.suik.me', url:'https://colorstroke.suik.me/', color:'#ff4d7d', kind:'색 한붓그리기 퍼즐 · 웹 게임',
-    desc:'선 하나로 모든 칸을 지나세요. 물감을 밟으면 선의 색이 바뀌고, 같은 색일 때만 문이 열립니다. 실패도 시간 제한도 없어요.',
-    tags:['클래식 183판','월드 6개 × 16판','오늘의 퍼즐'], cta:'선 그으러 가기' },
-  { id:'oneline', name:'한붓그리기', en:'One Line', host:'oneline.suik.me', url:'https://oneline.suik.me/', color:'#2fc48d', kind:'Bend Line · Room Run · 웹 게임',
-    desc:'꺾임 표시에서는 반드시 꺾고 막대에서는 곧게 가는 Bend Line, 방에 들어가면 다 채워야 나올 수 있는 Room Run. 규칙 하나로 끝까지 가는 한붓 퍼즐 두 편.',
-    tags:['Bend Line 148판','Room Run 138판','힌트 무료'], cta:'두 퍼즐 보러 가기' },
-];
-const EXTRA = [
-  { name:'Tested on Mac', note:'Mac·터미널 가이드', host:'mac.suik.me', url:'https://mac.suik.me/', color:'#c9c7d1' },
-];
-
-/* ---------- build DOM ---------- */
-const work = document.getElementById('work');
+/* 프로젝트 목록은 빌드 때 HTML로 그려 둔다 (sites/landing.mjs). 여기서는 색만 읽는다 */
+const P = [...document.querySelectorAll('.proj')].map(el => ({ id: el.id, color: el.dataset.color }));
 const rail = document.getElementById('rail');
-const rows = document.getElementById('rows');
-const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-P.forEach((p, i) => {
-  const s = document.createElement('section');
-  s.className = 'proj'; s.id = p.id; s.style.setProperty('--accent', p.color);
-  s.innerHTML = `
-    <div class="text">
-      <div class="num">${String(i+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}</div>
-      <h3>${p.name}</h3>
-      <p class="kind">${p.kind}</p>
-      <p class="desc">${p.desc}</p>
-      <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
-      <a class="go" href="${p.url}">${p.cta} <small>${p.host}</small> ${arrow}</a>
-    </div>
-    <a class="stage" href="${p.url}" aria-label="${p.name} 열기"><canvas data-scene="${p.id}"></canvas><span class="host"><i></i>${p.host}</span></a>`;
-  work.appendChild(s);
-  const d = document.createElement('a'); d.href = '#'+p.id; d.title = p.name; rail.appendChild(d);
-});
-[...P, ...EXTRA].forEach((p, i) => {
-  const a = document.createElement('a'); a.href = p.url; a.style.setProperty('--accent', p.color);
-  a.innerHTML = `<span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${p.name}<small>${p.note || p.kind}</small></span><span class="u">${p.host} ↗</span>`;
-  rows.appendChild(a);
-});
-const mq = document.getElementById('marquee');
-const words = [...P, ...EXTRA].map(p => `<span><b>${p.host.split('.')[0]}</b>.suik.me</span>`).join('');
-mq.innerHTML = words + words;
 
 /* wordmark letters */
 const wm = document.getElementById('wordmark');

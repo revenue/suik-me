@@ -12,21 +12,43 @@ function head(s) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(s.title)} — ${esc(s.tagline)} | suik.me</title>
+<title>${esc(s.seoTitle)}</title>
 <meta name="description" content="${esc(s.description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:title" content="${esc(s.title)} — ${esc(s.tagline)}">
+<meta property="og:title" content="${esc(s.seoTitle)}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="suik.me">
 <meta property="og:description" content="${esc(s.description)}">
 <meta property="og:image" content="${url}og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${s.bg}">
 <link rel="icon" href="/icon.png">
+<script type="application/ld+json">${JSON.stringify(ld(s))}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{content_group:"${s.host.split('.')[0]}"});</script>
 <style>${css(s)}</style>
 </head>`;
+}
+
+/** 구조화 데이터: 게임마다 VideoGame (평점·리뷰는 없으니 넣지 않는다) */
+function ld(s) {
+  const url = `https://${s.host}/`;
+  const game = (name, path, genre, desc) => ({
+    '@type': 'VideoGame', name, url: url + path.replace(/^\//, ''), description: desc, genre, inLanguage: 'ko',
+    gamePlatform: ['Web browser', 'PC', 'Mobile'], applicationCategory: 'Game', operatingSystem: 'Any',
+    isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' },
+    publisher: { '@type': 'Organization', name: 'suik.me', url: 'https://suik.me/' },
+  });
+  const graph = s.games
+    ? s.games.map((g) => game(g.name, `/${g.slug}/`, ['Puzzle', 'Logic'], g.rules[0]))
+    : [{ ...game(s.title, '/play/', s.genre, s.description), image: url + 'cover.jpg', alternateName: s.en !== s.title ? s.en : undefined }];
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'suik.me', item: 'https://suik.me/' },
+    { '@type': 'ListItem', position: 2, name: s.title, item: url },
+  ] });
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 function css(s) {
@@ -46,7 +68,7 @@ a{color:inherit;text-decoration:none}
 .hero .bgimg{position:absolute;inset:-8%;background:center/cover no-repeat;z-index:-2;filter:blur(38px) saturate(1.4) brightness(.55);animation:ken 24s ease-in-out infinite alternate;will-change:transform}
 .hero.solo .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:110px}
 .art{position:relative;perspective:1400px}
-.art img{width:100%;display:block;border-radius:24px;box-shadow:0 50px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transform:rotateY(-12deg) rotateX(4deg);animation:float 7s ease-in-out infinite;opacity:0;animation:float 7s ease-in-out infinite,pop 1.1s .2s var(--ease) forwards}
+.art img{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 50px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transform:rotateY(-12deg) rotateX(4deg);animation:float 7s ease-in-out infinite;opacity:0;animation:float 7s ease-in-out infinite,pop 1.1s .2s var(--ease) forwards}
 @keyframes float{50%{translate:0 -14px}}
 @keyframes pop{from{opacity:0;transform:rotateY(-30deg) rotateX(10deg) scale(.9)}to{opacity:1;transform:rotateY(-12deg) rotateX(4deg)}}
 @media(max-width:860px){.hero.solo .inner{grid-template-columns:1fr;padding-top:84px}.hero.solo .art{order:-1}.art img{transform:none}}
@@ -68,6 +90,7 @@ a{color:inherit;text-decoration:none}
 .pulse{position:relative}
 .pulse::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--a);animation:ring 2.2s infinite}
 @keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.micro{margin:14px 0 0;font-size:13px;color:var(--mute);opacity:0;animation:up .9s .72s var(--ease) forwards}
 .stats{display:flex;gap:clamp(24px,5vw,64px);margin-top:42px;opacity:0;animation:up .9s .8s var(--ease) forwards}
 .stats b{display:block;font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:-.03em}
 .stats span{font-size:13px;color:var(--mute)}
@@ -114,7 +137,7 @@ footer a:hover{color:var(--ink)}
 .game h3{font-size:clamp(34px,4vw,52px);letter-spacing:-.045em;margin:14px 0 2px;font-weight:900}
 .game .sub{color:var(--g);font-weight:700}
 .shots{position:relative;height:clamp(360px,46vw,540px)}
-.shots img{position:absolute;top:50%;left:50%;height:80%;border-radius:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);transition:transform .8s var(--ease)}
+.shots img{position:absolute;top:50%;left:50%;height:80%;width:auto;border-radius:22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);transition:transform .8s var(--ease)}
 .shots img:nth-child(1){transform:translate(-100%,-46%) rotate(-7deg)}
 .shots img:nth-child(2){transform:translate(-50%,-52%);z-index:2}
 .shots img:nth-child(3){transform:translate(0%,-46%) rotate(7deg)}
@@ -163,24 +186,26 @@ export function gamePage(s) {
     <h1>${words(s.title)}</h1>
     <p class="tag">${esc(s.tagline)}</p>
     <p class="lead">${esc(s.lead)}</p>
-    <div class="ctas"><a class="btn p pulse" href="/play/">${play} 지금 플레이</a><a class="btn g" href="#how">어떻게 하나요? ${arrow}</a></div>
+    <div class="ctas"><a class="btn p pulse" href="/play/">${play} 무료로 바로 플레이</a><a class="btn g" href="#how">규칙 먼저 보기 ${arrow}</a></div>
+    <p class="micro">가입·설치 없음 · PC와 모바일 · 진행은 이 기기에 자동 저장</p>
     <div class="stats">${s.stats.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
-  </div><a class="art" href="/play/" aria-label="${esc(s.title)} 플레이"><img src="/cover.jpg" alt="${esc(s.title)} 대표 그림"></a></div>
+  </div><a class="art" href="/play/" aria-label="${esc(s.title)} 플레이"><img src="/cover.jpg" width="1920" height="1080" alt="${esc(s.title)} 게임 화면 대표 그림"></a></div>
 </header>
 <section class="blk rv"><h2>설치 없이, <em>지금 바로</em>.</h2>
   <a class="video" href="/play/" aria-label="${esc(s.title)} 플레이"><video src="/preview.mp4" poster="/cover.jpg" muted loop playsinline preload="none"></video></a>
 </section>
-<section class="blk" id="how"><h2 class="rv">이렇게 <em>플레이</em>해요</h2>
+<section class="blk" id="how"><h2 class="rv">${esc(s.title)}, <em>이렇게 플레이</em>해요</h2>
   <div class="cards">${s.sections.map((x) => `<div class="card rv"><h3>${esc(x.h)}</h3><ol>${x.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ol></div>`).join('')}</div>
+  <div class="ctas rv" style="opacity:1;animation:none;justify-content:center;margin-top:34px"><a class="btn p" href="/play/">${play} 규칙 알았으니 플레이</a></div>
 </section>
 <section class="blk"><div class="two">
   <div class="card rv kbd"><h3>조작</h3><ul>${s.controls.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>
   <div class="card rv kbd"><h3>팁</h3><ul>${s.tips.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>
 </div></section>
-<section class="blk rv"><h2>다른 곳에서도 <em>할 수 있어요</em></h2><div class="chips">${s.elsewhere.map(([n, u]) => `<a href="${u}" rel="noopener">${esc(n)} ↗</a>`).join('')}</div></section>
+<section class="blk rv"><h2>게임 포털에서도 <em>만날 수 있어요</em></h2><div class="chips">${s.elsewhere.map(([n, u]) => `<a href="${u}" rel="noopener">${esc(n)} ↗</a>`).join('')}</div></section>
 ${moreGames(s)}
 ${footer(s)}
-<a class="btn p sticky-play" href="/play/">${play} 지금 플레이</a>
+<a class="btn p sticky-play" href="/play/">${play} 무료로 바로 플레이</a>
 ${SCRIPT}
 </body></html>`;
 }
@@ -202,7 +227,7 @@ size();addEventListener('resize',size);let last=0;function loop(n){if(n-last>130
 </script>`;
   return `${head(s)}
 <body>
-<nav class="top"><a class="home" href="https://suik.me/">suik.me <span>/ ${esc(s.title)}</span></a><a class="mini" href="#games">${play} 고르기</a></nav>
+<nav class="top"><a class="home" href="https://suik.me/">suik.me <span>/ ${esc(s.title)}</span></a><a class="mini" href="#games">${play} 퍼즐 고르기</a></nav>
 <header class="hero lines">
   <canvas id="lines" aria-hidden="true"></canvas>
   <div class="inner">
@@ -210,15 +235,16 @@ size();addEventListener('resize',size);let last=0;function loop(n){if(n-last>130
     <h1>${words(s.title)}</h1>
     <p class="tag">${esc(s.tagline)}</p>
     <p class="lead">${esc(s.lead)}</p>
-    <div class="ctas">${s.games.map((g) => `<a class="btn p" style="--a:${g.color}" href="/${g.slug}/">${play} ${esc(g.name)}</a>`).join('')}</div>
+    <div class="ctas">${s.games.map((g) => `<a class="btn p" style="--a:${g.color}" href="/${g.slug}/">${play} ${esc(g.name)} 플레이</a>`).join('')}</div>
+    <p class="micro">가입·설치 없음 · PC와 모바일 · 무료 힌트 · 진행은 이 기기에 자동 저장</p>
     <div class="stats">${s.stats.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
   </div>
 </header>
-<section class="blk" id="games"><h2 class="rv">규칙 하나, <em>선 하나</em>.</h2><div class="games">
+<section class="blk" id="games"><h2 class="rv">규칙 하나, <em>선 하나</em>. 어느 퍼즐부터 할까요?</h2><div class="games">
 ${s.games.map((g) => `<article class="game rv" style="--g:${g.color}">
-  <div class="shots">${g.media.shots.map((_, i) => `<img src="/img/${g.slug}-${i + 1}.jpg" alt="${esc(g.name)} 화면 ${i + 1}" loading="lazy">`).join('')}</div>
+  <div class="shots">${g.media.shots.map((_, i) => `<img src="/img/${g.slug}-${i + 1}.jpg" width="506" height="900" alt="${esc(g.name)} 퍼즐 화면 ${i + 1}" loading="lazy">`).join('')}</div>
   <div>
-    <img class="icon" src="/img/${g.slug}-icon.png" alt="">
+    <img class="icon" src="/img/${g.slug}-icon.png" width="64" height="64" alt="">
     <h3>${esc(g.name)}</h3><div class="sub">${esc(g.sub)}</div>
     <ol style="margin:18px 0 0;padding-left:20px;line-height:1.75;color:rgba(246,243,238,.82)">${g.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
     <p style="color:var(--mute);margin:14px 0 0">팁: ${esc(g.tip)}</p>

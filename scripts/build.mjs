@@ -5,10 +5,26 @@
 //   node scripts/build.mjs suik.me      하나만
 // 필요: ImageMagick(convert)
 import { execSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SITES } from '../sites/sites.mjs';
 import { gamePage, onelinePage } from '../sites/template.mjs';
+import { renderLanding } from '../sites/landing.mjs';
+
+const today = new Date().toISOString().slice(0, 10);
+/** 검색엔진용 robots.txt와 sitemap.xml */
+function seoFiles(dir, host, paths) {
+  writeFileSync(join(dir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: https://${host}/sitemap.xml\n`);
+  writeFileSync(join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
+    paths.map((p) => `  <url><loc>https://${host}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+}
+/** 게임 빌드의 index.html(포털용, 영어 제목뿐)은 소개 페이지와 겹치므로 검색 결과에서 빼고 소개 페이지로 잇는다 */
+function tagPlay(file, host, intro, title) {
+  let h = readFileSync(file, 'utf8');
+  h = h.replace('<head>', `<head>\n    <meta name="robots" content="noindex, follow">`);
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${title} 플레이</title>`);
+  writeFileSync(file, h);
+}
 
 const root = resolve(import.meta.dirname, '..');
 const gamesDir = resolve(process.env.GAMES_DIR ?? join(root, '..'));
@@ -36,6 +52,8 @@ function gameBuild(repoDir, build) {
 if (want('suik.me')) {
   const dir = fresh(join(out, 'suik.me'));
   cpSync(join(root, 'landing'), dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), renderLanding(readFileSync(join(root, 'landing', 'index.html'), 'utf8')));
+  seoFiles(dir, 'suik.me', ['/']);
   // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({
     redirects: [
@@ -56,6 +74,7 @@ for (const s of SITES) {
   if (s.games) {
     for (const g of s.games) {
       cpSync(gameBuild(repo, g.build), join(dir, g.slug), { recursive: true });
+      tagPlay(join(dir, g.slug, 'index.html'), s.host, '/', g.name);
       mkdirSync(join(dir, 'img'), { recursive: true });
       g.media.shots.forEach((p, i) => img(join(repo, p), join(dir, 'img', `${g.slug}-${i + 1}.jpg`), '-resize x900 -quality 82'));
       img(join(repo, g.media.icon), join(dir, 'img', `${g.slug}-icon.png`), '-resize 128x128');
@@ -64,13 +83,16 @@ for (const s of SITES) {
     const [a, b] = s.games.map((g) => join(repo, g.media.feature));
     execSync(`convert "${a}" "${b}" -resize 1200x -append -gravity center -crop 1200x630+0+0 +repage -quality 85 "${join(dir, 'og.jpg')}"`);
     writeFileSync(join(dir, 'index.html'), onelinePage(s));
+    seoFiles(dir, s.host, ['/']);
   } else {
     cpSync(gameBuild(repo, s.build), join(dir, 'play'), { recursive: true });
+    tagPlay(join(dir, 'play', 'index.html'), s.host, '/', s.title);
     img(join(repo, s.media.cover), join(dir, 'cover.jpg'), '-resize 1920x -quality 80');
     img(join(repo, s.media.cover), join(dir, 'og.jpg'), '-resize 1200x630^ -gravity center -extent 1200x630 -quality 85');
     img(join(repo, s.media.square), join(dir, 'icon.png'), '-resize 64x64');
     cpSync(join(repo, s.media.video), join(dir, 'preview.mp4'));
     writeFileSync(join(dir, 'index.html'), gamePage(s));
+    seoFiles(dir, s.host, ['/']);
   }
   writeFileSync(join(dir, 'vercel.json'), vercelJson(CACHE));
   console.log('✓', s.host);

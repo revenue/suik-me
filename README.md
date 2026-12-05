@@ -28,7 +28,8 @@ bash scripts/deploy.sh suik.me    # 하나만
 ```
 
 - 소개 페이지 문구: `sites/sites.mjs` (게임 설명은 hq `ventures/GAMES.md` 기준), 디자인: `sites/template.mjs`
-- 랜딩: `landing/index.html` 한 파일 (캔버스 애니메이션, 외부 라이브러리 없음)
+- 랜딩: `landing/index.html` (틀, 캔버스 애니메이션) + `sites/landing.mjs` (프로젝트 목록·문구). 빌드가 `<!--@…-->` 자리에 목록을 HTML로 미리 그려 넣는다(검색엔진이 JS 없이 읽도록). 틀만 브라우저로 열면 목록이 비어 보인다
+- SEO: 빌드가 사이트마다 `robots.txt`·`sitemap.xml`, 구조화 데이터(JSON-LD)를 만들고, 게임 빌드 화면(`/play/` 등)은 `noindex`로 소개 페이지에 검색을 모은다
 - 필요한 도구: Node 22, ImageMagick(`convert`)
 - `prism/`, `deck-asset-os/`는 예전 GitHub Pages 시절 파일로, 배포에 포함하지 않는다.
 - Vercel 프로젝트는 GitHub에 연결하지 않는다. 연결되면 이 저장소에 push할 때마다 루트(index.html 없음)가 배포돼 모든 사이트가 404가 된다. 배포는 항상 `.out/<주소>`에서 한다.

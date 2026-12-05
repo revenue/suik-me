@@ -21,10 +21,12 @@ export const SITES = [
     media: { cover: 'marketing/out/cover-landscape-1920x1080.png', video: 'marketing/out/preview-landscape-1920x1080.mp4', square: 'marketing/out/cover-square-800x800.png' },
     title: '겜토리',
     en: 'Gamtori',
+    seoTitle: '겜토리 | 무료 온라인 윷놀이·주사위 보드게임, 설치 없이 바로',
+    genre: ['Board game', 'Yut nori', 'Dice'],
     accent: '#ff9f2e', bg: '#1d1020', bg2: '#2c1626',
     tagline: '윷놀이 · 등불 레이스 · 모험 길',
-    lead: '전통 규칙 윷놀이, 주사위 두 개로 겨루는 등불 레이스, AI와 붙는 30단계 모험 길을 한곳에 담은 보드게임입니다. 혼자서도, 한 기기로 둘이서도 할 수 있어요.',
-    description: '겜토리: 윷놀이, 등불 레이스, AI 대전 모험 길이 있는 무료 웹 보드게임. 설치 없이 브라우저에서 바로 플레이.',
+    lead: '명절에만 하던 윷놀이를 언제든 한 판. 전통 규칙 윷놀이, 주사위 두 개로 겨루는 등불 레이스, AI와 붙는 30단계 모험 길이 한곳에 있어요. 혼자서도, 한 기기로 둘이서도 바로 시작합니다.',
+    description: '전통 규칙 온라인 윷놀이와 주사위 보드게임 등불 레이스, AI 대전 30단계. 혼자 또는 한 기기로 둘이서, 가입·설치 없이 무료로 바로 플레이.',
     stats: [['3', '게임 모드'], ['30', '모험 단계'], ['10', '지원 언어']],
     sections: [
       { h: '윷놀이 (전통 규칙)', items: [
@@ -54,10 +56,12 @@ export const SITES = [
     media: { cover: 'marketing/out/cover-landscape-1920x1080.png', video: 'marketing/out/preview-landscape-1920x1080.mp4', square: 'marketing/out/cover-square-800x800.png' },
     title: 'Rust & Shine',
     en: 'Rust & Shine',
+    seoTitle: 'Rust & Shine | 녹 벗기기 복원 방치형 게임, 무료 웹 게임',
+    genre: ['Idle', 'Clicker', 'Casual'],
     accent: '#ff7a3d', bg: '#160f0b', bg2: '#2a1a10',
     tagline: '문지르고, 벗기고, 반짝이게',
-    lead: '녹슨 물건을 문질러 벗기고, 번 돈으로 도구를 사서 더 큰 물건을 복원하는 손맛 중심 방치형 게임입니다. 시골 차고의 트럭부터 우주 격납고까지.',
-    description: 'Rust & Shine: 녹슨 물건을 문질러 복원하는 무료 웹 방치형 게임. 설치 없이 브라우저에서 바로 플레이.',
+    lead: '꾹 누른 채 문지르면 녹이 벗겨지고 금속이 반짝이는, 보기만 해도 시원한 복원 게임. 번 돈으로 도구를 키워 시골 차고의 트럭부터 우주 격납고까지 30가지 물건을 되살리세요.',
+    description: '녹슨 물건을 문질러 벗기고 복원하는 손맛 방치형 게임. 물건 30개, 장소 6곳, 자리를 비워도 2시간 수익. 가입·설치 없이 무료로 바로 플레이.',
     stats: [['30', '복원할 물건'], ['6', '장소'], ['2h', '오프라인 수익']],
     sections: [
       { h: '한 판 흐름', items: [
@@ -83,10 +87,12 @@ export const SITES = [
     media: { cover: 'marketing/out/cover-landscape-1920x1080.png', video: 'marketing/out/preview-landscape-1920x1080.mp4', square: 'marketing/out/cover-square-800x800.png' },
     title: 'Color Stroke',
     en: 'Color Stroke',
+    seoTitle: 'Color Stroke | 색이 바뀌는 한붓그리기 퍼즐, 무료 웹 게임',
+    genre: ['Puzzle', 'One line', 'Logic'],
     accent: '#ff4d7d', bg: '#0e1622', bg2: '#132538',
     tagline: '선 하나로 모든 칸을, 색을 바꿔 가며',
-    lead: '선이 지나가는 물감에 따라 선 색이 바뀌고, 같은 색만 통과하는 문을 열며 모든 칸을 한 번에 긋는 색 한붓그리기 퍼즐입니다. 실패도 시간 제한도 없어요.',
-    description: 'Color Stroke: 물감을 밟으면 선 색이 바뀌는 색 한붓그리기 퍼즐. 무료 웹 게임, 설치 없이 바로 플레이.',
+    lead: '선 하나로 모든 칸을 지나는 한붓그리기에 색을 더했어요. 물감을 밟으면 선 색이 바뀌고, 같은 색일 때만 문이 열립니다. 실패도 시간 제한도 없으니 천천히 풀어도 돼요.',
+    description: '물감을 밟으면 선 색이 바뀌는 색 한붓그리기 퍼즐. 클래식 183판과 새 월드 96판, 매일 새 퍼즐. 가입·설치 없이 무료로 바로 플레이.',
     stats: [['183', '클래식 레벨'], ['6×16', '새 월드'], ['매일', '오늘의 퍼즐']],
     sections: [
       { h: '규칙', items: [
@@ -111,10 +117,11 @@ export const SITES = [
     repo: 'puzzle-apps',
     title: '한붓그리기',
     en: 'One Line',
+    seoTitle: '한붓그리기 퍼즐 | Bend Line · Room Run 무료 웹 게임',
     accent: '#2fc48d', bg: '#0d1714', bg2: '#12241f',
     tagline: 'Bend Line · Room Run',
-    lead: '모든 칸을 선 하나로 한 번씩 지나는 한붓 퍼즐 두 편. 규칙은 하나씩, 끝까지 논리로 풀립니다. 진행은 이 기기에만 저장되고 계정은 필요 없어요.',
-    description: '한붓그리기 퍼즐 Bend Line과 Room Run을 브라우저에서 무료로. 꺾임·직진 단서와 방 채우기 규칙의 한붓 논리 퍼즐.',
+    lead: '모든 칸을 선 하나로 한 번씩 지나는 한붓 논리 퍼즐 두 편. 규칙은 퍼즐마다 하나, 막히면 무료 힌트가 맞는 곳까지 보여 줍니다.',
+    description: '한붓그리기 논리 퍼즐 Bend Line(꺾임·직진 단서)과 Room Run(방 채우기) 280판 이상. 무료 힌트, 가입·설치 없이 브라우저에서 바로 플레이.',
     stats: [['2', '퍼즐'], ['280+', '수록 판'], ['무료', '힌트·되돌리기']],
     games: [
       {
