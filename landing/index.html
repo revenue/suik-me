@@ -572,6 +572,45 @@ function scenesFor(id, cv){
     };
   };
 
+  S.gridfit = () => {         // 8x8 block puzzle: pieces drop in, full lines flash and clear
+    const N = 8; let grid, piece, t0 = 0, clearing = null;
+    const cols = ['#ffc83d','#ff6b8b','#4fd1c5','#7c8cff','#7bd389'];
+    const shapes = [[[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,1]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2]],[[0,0]],[[0,0],[1,0]]];
+    function reset(){ grid = Array.from({length:N},()=>Array(N).fill(null)); for(let i=0;i<20;i++){ const x=Math.random()*N|0,y=(N-1-(Math.random()*4|0)); grid[y][x]=cols[Math.random()*5|0]; } }
+    function fits(sh,x,y){ return sh.every(([dx,dy])=>{const a=x+dx,b=y+dy;return a>=0&&b>=0&&a<N&&b<N&&!grid[b][a];}); }
+    function lines(){ const r=[],c=[]; for(let i=0;i<N;i++){ if(grid[i].every(Boolean)) r.push(i); if(grid.every(row=>row[i])) c.push(i);} return {r,c}; }
+    function pick(){
+      let best=null;
+      for (let k=0;k<30;k++){ const sh=shapes[Math.random()*shapes.length|0]; const x=Math.random()*N|0,y=Math.random()*N|0; if(!fits(sh,x,y)) continue;
+        sh.forEach(([dx,dy])=>grid[y+dy][x+dx]='t'); const {r,c}=lines(); const score=r.length+c.length+Math.random()*.3; sh.forEach(([dx,dy])=>grid[y+dy][x+dx]=null);
+        if(!best||score>best.score) best={sh,x,y,score,col:cols[Math.random()*5|0]}; }
+      return best;
+    }
+    return (now) => {
+      if (!grid) reset();
+      const W=cv.width,H=cv.height,m=Math.min(W,H);
+      const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#141a44'); g.addColorStop(1,'#0b0e26'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      const cell=m*.095, gx=W/2-N*cell/2, gy=H/2-N*cell/2;
+      ctx.fillStyle='rgba(255,255,255,.04)'; ctx.beginPath(); ctx.roundRect(gx-cell*.2,gy-cell*.2,N*cell+cell*.4,N*cell+cell*.4,cell*.3); ctx.fill();
+      const drawCell=(x,y,c,a=1,s=1)=>{ ctx.globalAlpha=a; const px=gx+x*cell+cell/2, py=gy+y*cell+cell/2, w=cell*.88*s;
+        ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect(px-w/2,py-w/2,w,w,cell*.16); ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,.28)'; ctx.beginPath(); ctx.roundRect(px-w/2+w*.1,py-w/2+w*.08,w*.8,w*.22,cell*.08); ctx.fill(); ctx.globalAlpha=1; };
+      for(let y=0;y<N;y++) for(let x=0;x<N;x++){ ctx.fillStyle='rgba(255,255,255,.06)'; ctx.beginPath(); ctx.roundRect(gx+x*cell+cell*.06,gy+y*cell+cell*.06,cell*.88,cell*.88,cell*.16); ctx.fill();
+        if (grid[y][x]){ const inClear = clearing && (clearing.r.includes(y)||clearing.c.includes(x)); const k = inClear ? Math.min(1,(now-clearing.t)/450) : 0;
+          drawCell(x,y, inClear ? '#ffffff' : grid[y][x], 1-k, 1+k*.3); } }
+      if (clearing && now-clearing.t>450){ clearing.r.forEach(r=>grid[r].fill(null)); clearing.c.forEach(c=>grid.forEach(row=>row[c]=null)); clearing=null; }
+      if (!clearing){
+        if (!piece){ piece = pick(); t0 = now; if(!piece){ reset(); return; } }
+        const k = Math.min(1,(now-t0)/(reduce?1:700)), e = 1-Math.pow(1-k,3);
+        const sy = H + cell*2, ty = gy + piece.y*cell;
+        const off = (sy - ty)*(1-e);
+        ctx.save(); ctx.translate(0, off); piece.sh.forEach(([dx,dy])=>drawCell(piece.x+dx,piece.y+dy,piece.col,1,1+(1-e)*.15)); ctx.restore();
+        if (k>=1){ piece.sh.forEach(([dx,dy])=>grid[piece.y+dy][piece.x+dx]=piece.col); piece=null; const L=lines(); if(L.r.length||L.c.length) clearing={...L,t:now}; t0=now; }
+      }
+      const filled = grid.flat().filter(Boolean).length; if (filled > N*N*.8) reset();
+    };
+  };
+
   S.bizcheck = () => {        // monitored business list: rows get checked, one flips to an alert
     const names = ['한빛식자재','대성건재','서해유통','푸른물산','동아철강','새봄상사','미래포장','정우물류'];
     const states = [['계속',"#2fbf71"],['휴업','#ffb020'],['폐업','#ff4d5e'],['고용 −36%','#ff7a3d']];

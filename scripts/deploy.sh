@@ -8,8 +8,8 @@ SCOPE=${VERCEL_SCOPE:-suiks-projects}
 AUTH=(); [ -n "${VERCEL_TOKEN:-}" ] && AUTH=(--token "$VERCEL_TOKEN")
 project() { case "$1" in
   suik.me) echo suik-me ;; gamtori.suik.me) echo suik-gamtori ;; rustshine.suik.me) echo suik-rustshine ;;
-  colorstroke.suik.me) echo suik-colorstroke ;; oneline.suik.me) echo suik-oneline ;; *) return 1 ;; esac; }
-hosts=("$@"); [ ${#hosts[@]} -eq 0 ] && hosts=(suik.me gamtori.suik.me rustshine.suik.me colorstroke.suik.me oneline.suik.me)
+  colorstroke.suik.me) echo suik-colorstroke ;; oneline.suik.me) echo suik-oneline ;; gridfit.suik.me) echo suik-gridfit ;; *) return 1 ;; esac; }
+hosts=("$@"); [ ${#hosts[@]} -eq 0 ] && hosts=(suik.me gamtori.suik.me rustshine.suik.me colorstroke.suik.me oneline.suik.me gridfit.suik.me)
 for host in "${hosts[@]}"; do
   p=$(project "$host") || { echo "모르는 주소: $host"; exit 1; }
   dir=.out/$host

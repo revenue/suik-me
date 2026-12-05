@@ -10,6 +10,7 @@ export const ALL = [
   { name: 'Rust & Shine', host: 'rustshine.suik.me', color: '#e0612b', kind: '녹 벗기기 방치형' },
   { name: 'Color Stroke', host: 'colorstroke.suik.me', color: '#ff4d7d', kind: '색 한붓그리기 퍼즐' },
   { name: '한붓그리기', host: 'oneline.suik.me', color: '#2fc48d', kind: 'Bend Line · Room Run' },
+  { name: 'Gridfit', host: 'gridfit.suik.me', color: '#ffc83d', kind: '블록 퍼즐' },
   { name: '거래처 지킴이', host: 'bizcheck.suik.me', color: '#6b7bff', kind: '거래처 휴·폐업 알림' },
 ];
 
@@ -111,6 +112,37 @@ export const SITES = [
     controls: ['마우스·터치: 시작 칸에서 드래그. 되짚어 끌면 지워지고, 선 위 칸을 누르면 거기까지 잘립니다.', '키보드: 방향키·WASD 그리기, Z·Backspace 되돌리기, R 다시 시작, H 힌트, M 소리, L 레벨 목록, Space·Enter 다음 레벨.'],
     tips: ['문 앞에서는 어느 물감을 먼저 밟을지 거꾸로 계산해 보세요.', '막히면 되짚어 지우고 다른 순서로 다시 합니다.'],
     elsewhere: [['GamePix', 'https://www.gamepix.com/play/color-stroke'], ['Y8', 'https://y8.com/games/color_stroke']],
+  },
+  {
+    host: 'gridfit.suik.me',
+    project: 'suik-gridfit',
+    repo: 'game-templates',
+    build: { cmd: 'npm run build --workspace templates/block-puzzle', dist: 'templates/block-puzzle/dist' },
+    media: { cover: 'marketing/gridfit/v1.1/y8/promo-landscape-1920x1080.jpg', video: 'marketing/gridfit/v1.1/y8/gameplay-1280x720.mp4', square: 'marketing/gridfit/icon-80x80.png' },
+    title: 'Gridfit',
+    en: 'Gridfit',
+    seoTitle: 'Gridfit | 블록 퍼즐 무료 웹 게임, 36단계 여정 모드',
+    genre: ['Puzzle', 'Block puzzle'],
+    accent: '#ffc83d', bg: '#0e1230', bg2: '#18204a',
+    tagline: '끌어다 놓고, 줄을 채워 지우는 블록 퍼즐',
+    lead: '블록을 판에 끌어다 놓고 가로나 세로 한 줄을 채우면 사라집니다. 연달아 지우면 콤보. 끝없이 점수를 쌓는 무한 모드와, 판 모양과 장애물이 바뀌는 36단계 여정 모드가 있어요.',
+    description: '블록을 끌어다 놓고 줄을 채워 지우는 블록 퍼즐. 무한 모드와 36단계 여정 모드, 무료 도구 6종. 가입·설치 없이 브라우저에서 무료로 바로 플레이.',
+    stats: [['36', '여정 단계'], ['8', '판 모양'], ['10', '지원 언어']],
+    sections: [
+      { h: '무한 모드', items: [
+        '조각 3개를 판에 끌어다 놓습니다. 가로나 세로 한 줄이 차면 사라져요.',
+        '여러 줄을 한 번에 지우면 보너스, 연달아 지우면 콤보, 판을 다 비우면 큰 보너스.',
+        '새로 나오는 조각 묶음에는 늘 놓을 자리가 있는 조각이 하나 들어 있고, 한 판에 한 번 다시 기회가 있어요.',
+      ] },
+      { h: '여정 모드', items: [
+        '6장 × 6단계 = 36단계. 단계마다 별 3개 평가와 장 지도가 있습니다.',
+        '십자·고리·갈라진 판 등 판 모양 8가지, 장애물 5가지가 하나씩 소개됩니다.',
+        '무료 도구 6종. 3번 막히면 힌트, 6번 막히면 건너뛰기가 열려요.',
+      ] },
+    ],
+    controls: ['마우스·터치로 조각을 끌어다 놓습니다. 휴대폰에서는 조각이 손가락 위로 떠서 보입니다.', '가로·세로 화면 모두 지원, 진행과 최고 점수는 이 기기에 자동 저장.'],
+    tips: ['큰 조각이 들어갈 빈칸을 늘 남겨 두세요.', '한 줄씩보다 두세 줄을 한 번에 지우는 편이 점수가 큽니다.'],
+    elsewhere: [['itch.io 무료 게임', 'https://needeem.itch.io/gridfit-block-puzzle'], ['게임 소스 템플릿 (개발자용)', 'https://needeem.itch.io/gridfit-html5-block-puzzle-template']],
   },
   {
     host: 'oneline.suik.me',

@@ -8,6 +8,7 @@ suik.me 랜딩 페이지와 게임 서브도메인 사이트. 모두 Vercel(팀 
 | gamtori.suik.me | `suik-gamtori` | 겜토리 소개 + `/play/` | `revenue/boardgame-world` |
 | rustshine.suik.me | `suik-rustshine` | Rust & Shine 소개 + `/play/` | `revenue/rust-shine` |
 | colorstroke.suik.me | `suik-colorstroke` | Color Stroke 소개 + `/play/` | `revenue/web-game-portals` |
+| gridfit.suik.me | `suik-gridfit` | Gridfit 블록 퍼즐 소개 + `/play/` | `revenue/game-templates` (templates/block-puzzle) |
 | oneline.suik.me | `suik-oneline` | 한붓그리기 소개 + `/bend-line/`, `/room-run/` | `revenue/puzzle-apps` (TARGET=web) |
 | nalsem.suik.me | (GitHub Pages) | 날셈 | `revenue/nalsem` |
 | mac.suik.me | `testedonmac` | Tested on Mac 블로그 (2026-12-05 suik.me에서 이전) | `revenue/testedonmac` |
