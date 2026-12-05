@@ -1,0 +1,75 @@
+// suik.me 랜딩과 게임 서브도메인 사이트를 .out/<host>/ 에 조립한다.
+// 게임 코드는 각 게임 저장소(비공개)에서 빌드해 가져온다. 저장소 위치: GAMES_DIR(기본 이 저장소의 부모 폴더).
+//   node scripts/build.mjs              모두 (게임 빌드 포함)
+//   node scripts/build.mjs --no-games   소개 페이지·랜딩만 (이미 빌드된 dist를 복사)
+//   node scripts/build.mjs suik.me      하나만
+// 필요: ImageMagick(convert)
+import { execSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { SITES } from '../sites/sites.mjs';
+import { gamePage, onelinePage } from '../sites/template.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const gamesDir = resolve(process.env.GAMES_DIR ?? join(root, '..'));
+const out = join(root, '.out');
+const args = process.argv.slice(2);
+const buildGames = !args.includes('--no-games');
+const only = args.filter((a) => !a.startsWith('--'));
+const want = (h) => only.length === 0 || only.includes(h);
+
+const sh = (cmd, cwd) => execSync(cmd, { cwd, stdio: 'inherit', env: { ...process.env } });
+const img = (src, dst, opts) => execSync(`convert "${src}" ${opts} "${dst}"`);
+const vercelJson = (extra = {}) => JSON.stringify(extra, null, 2);
+const CACHE = { headers: [{ source: '/(.*)\\.(jpg|png|mp4|js|css|webp|ogg|mp3|wav)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }] };
+
+function fresh(dir) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); return dir; }
+
+function gameBuild(repoDir, build) {
+  if (buildGames) sh(build.cmd, repoDir);
+  const dist = join(repoDir, build.dist);
+  if (!existsSync(join(dist, 'index.html'))) throw new Error(`빌드 결과가 없습니다: ${dist}`);
+  return dist;
+}
+
+// ---- suik.me (랜딩) ----
+if (want('suik.me')) {
+  const dir = fresh(join(out, 'suik.me'));
+  cpSync(join(root, 'landing'), dir, { recursive: true });
+  // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301
+  writeFileSync(join(dir, 'vercel.json'), JSON.stringify({
+    redirects: [
+      { source: '/:section(posts|about|contact|privacy|terms|projects)/:rest*', destination: 'https://mac.suik.me/:section/:rest*', permanent: true },
+      { source: '/:file(rss.xml|sitemap-index.xml|sitemap-0.xml)', destination: 'https://mac.suik.me/:file', permanent: true },
+    ],
+  }, null, 2));
+  console.log('✓ suik.me');
+}
+
+// ---- 게임 사이트 ----
+for (const s of SITES) {
+  if (!want(s.host)) continue;
+  const dir = fresh(join(out, s.host));
+  const repo = join(gamesDir, s.repo);
+  if (s.games) {
+    for (const g of s.games) {
+      cpSync(gameBuild(repo, g.build), join(dir, g.slug), { recursive: true });
+      mkdirSync(join(dir, 'img'), { recursive: true });
+      g.media.shots.forEach((p, i) => img(join(repo, p), join(dir, 'img', `${g.slug}-${i + 1}.jpg`), '-resize x900 -quality 82'));
+      img(join(repo, g.media.icon), join(dir, 'img', `${g.slug}-icon.png`), '-resize 128x128');
+    }
+    img(join(repo, s.games[0].media.icon), join(dir, 'icon.png'), '-resize 64x64');
+    const [a, b] = s.games.map((g) => join(repo, g.media.feature));
+    execSync(`convert "${a}" "${b}" -resize 1200x -append -gravity center -crop 1200x630+0+0 +repage -quality 85 "${join(dir, 'og.jpg')}"`);
+    writeFileSync(join(dir, 'index.html'), onelinePage(s));
+  } else {
+    cpSync(gameBuild(repo, s.build), join(dir, 'play'), { recursive: true });
+    img(join(repo, s.media.cover), join(dir, 'cover.jpg'), '-resize 1920x -quality 80');
+    img(join(repo, s.media.cover), join(dir, 'og.jpg'), '-resize 1200x630^ -gravity center -extent 1200x630 -quality 85');
+    img(join(repo, s.media.square), join(dir, 'icon.png'), '-resize 64x64');
+    cpSync(join(repo, s.media.video), join(dir, 'preview.mp4'));
+    writeFileSync(join(dir, 'index.html'), gamePage(s));
+  }
+  writeFileSync(join(dir, 'vercel.json'), vercelJson(CACHE));
+  console.log('✓', s.host);
+}

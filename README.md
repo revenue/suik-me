@@ -1,0 +1,33 @@
+# suik.me
+
+suik.me 랜딩 페이지와 게임 서브도메인 사이트. 모두 Vercel(팀 `suiks-projects`)에 정적 파일로 배포한다.
+
+| 주소 | Vercel 프로젝트 | 내용 | 원본 |
+|---|---|---|---|
+| suik.me | `suik-me` | 모션 그래픽 랜딩 (`landing/`), 앱 개인정보처리방침 `/apps/*/privacy`, `ads.txt`, `app-ads.txt` | 이 저장소 |
+| gamtori.suik.me | `suik-gamtori` | 겜토리 소개 + `/play/` | `revenue/boardgame-world` |
+| rustshine.suik.me | `suik-rustshine` | Rust & Shine 소개 + `/play/` | `revenue/rust-shine` |
+| colorstroke.suik.me | `suik-colorstroke` | Color Stroke 소개 + `/play/` | `revenue/web-game-portals` |
+| oneline.suik.me | `suik-oneline` | 한붓그리기 소개 + `/bend-line/`, `/room-run/` | `revenue/puzzle-apps` (TARGET=web) |
+| nalsem.suik.me | (GitHub Pages) | 날셈 | `revenue/nalsem` |
+| mac.suik.me | `testedonmac` | Tested on Mac 블로그 (2026-12-05 suik.me에서 이전) | `revenue/testedonmac` |
+
+suik.me의 예전 블로그 주소(`/posts/…`, `/about/` 등, `rss.xml`, 사이트맵)는 `mac.suik.me`의 같은 경로로 301 리디렉트한다 (`scripts/build.mjs`가 만드는 `vercel.json`).
+DNS는 Vercel DNS에 있고 `*.suik.me` 와일드카드가 Vercel을 가리키므로, 새 서브도메인은 Vercel 프로젝트에 도메인만 붙이면 열린다.
+
+## 빌드와 배포
+
+게임 저장소들을 이 저장소와 같은 폴더에 클론해 두고(`GAMES_DIR`로 바꿀 수 있다) 각 저장소에서 `npm ci`를 한 번 한다.
+
+```bash
+node scripts/build.mjs               # .out/<주소>/ 에 모두 조립 (게임 빌드 포함)
+node scripts/build.mjs --no-games    # 소개 페이지·랜딩만 다시 (게임 dist는 그대로 복사)
+node scripts/build.mjs suik.me       # 하나만
+VERCEL_TOKEN=… bash scripts/deploy.sh            # .out 전부 프로덕션 배포
+VERCEL_TOKEN=… bash scripts/deploy.sh suik.me    # 하나만
+```
+
+- 소개 페이지 문구: `sites/sites.mjs` (게임 설명은 hq `ventures/GAMES.md` 기준), 디자인: `sites/template.mjs`
+- 랜딩: `landing/index.html` 한 파일 (캔버스 애니메이션, 외부 라이브러리 없음)
+- 필요한 도구: Node 22, ImageMagick(`convert`)
+- `prism/`, `deck-asset-os/`는 예전 GitHub Pages 시절 파일로, 배포에 포함하지 않는다.
