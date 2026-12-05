@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>suik.me | 가입 없이 바로 여는 무료 웹 게임과 생활 도구</title>
-<meta name="description" content="윷놀이 보드게임 겜토리, 색 한붓그리기 퍼즐 Color Stroke, 녹 벗기기 게임 Rust &amp; Shine, 한붓 논리 퍼즐, 나이·음력 생활계산기 날셈. 모두 무료로 브라우저에서 바로 열립니다.">
+<meta name="description" content="윷놀이 보드게임 겜토리, 색 한붓그리기 퍼즐 Color Stroke, 녹 벗기기 게임 Rust &amp; Shine, 한붓 논리 퍼즐, 나이·음력 생활계산기 날셈, 거래처 휴·폐업 알림 거래처 지킴이. 브라우저에서 바로 열립니다.">
 <link rel="canonical" href="https://suik.me/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://suik.me/">
@@ -29,7 +29,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit;text-decoration:none}
 ::selection{background:#ff4d7d;color:#fff}
 
@@ -161,7 +161,7 @@ footer a:hover{color:var(--ink)}
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <h1 id="wordmark" aria-label="suik.me">suik<span class="dot">.</span>me</h1>
-    <p><strong style="color:var(--ink);font-weight:700">가입도 설치도 없이, 지금 바로 여는 웹 게임과 생활 도구.</strong><br>윷놀이 보드게임, 한붓그리기 퍼즐, 녹 벗기기 게임, 나이·음력 계산기까지 모두 무료예요.</p>
+    <p><strong style="color:var(--ink);font-weight:700">가입도 설치도 없이, 지금 바로 여는 웹 게임과 생활 도구.</strong><br>윷놀이 보드게임, 한붓그리기 퍼즐, 녹 벗기기 게임부터 나이·음력 계산기, 거래처 휴·폐업 알림까지.</p>
     <nav class="quick" aria-label="바로 가기"><!--@quick--></nav>
   </div>
   <div class="scroll-hint">Scroll<i></i></div>
@@ -569,6 +569,48 @@ function scenesFor(id, cv){
         ctx.fillStyle='#1f2a5a'; ctx.font=`800 ${cell*.24}px Pretendard,system-ui,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(t,x,y+1); };
       lab(0,'S'); lab(path.length-1,'E');
       if (head>=path.length-1 && now-t0 > path.length/4*1000+1400) reset(now);
+    };
+  };
+
+  S.bizcheck = () => {        // monitored business list: rows get checked, one flips to an alert
+    const names = ['한빛식자재','대성건재','서해유통','푸른물산','동아철강','새봄상사','미래포장','정우물류'];
+    const states = [['계속',"#2fbf71"],['휴업','#ffb020'],['폐업','#ff4d5e'],['고용 −36%','#ff7a3d']];
+    let alertRow = 2, alertState = 2, cycleStart = 0;
+    return (now) => {
+      const W=cv.width,H=cv.height,m=Math.min(W,H);
+      ctx.fillStyle='#10132b'; ctx.fillRect(0,0,W,H);
+      const cyc = 4200; if (now - cycleStart > cyc){ cycleStart = now; alertRow = Math.floor(Math.random()*names.length); alertState = 1 + Math.floor(Math.random()*3); }
+      const t = (now - cycleStart)/cyc;
+      const x0=W*.08, w=W*.84, rh=m*.085, y0=H*.17;
+      ctx.font=`700 ${m*.04}px Pretendard,system-ui,sans-serif`; ctx.fillStyle='#c9cfff'; ctx.textAlign='left'; ctx.textBaseline='middle';
+      ctx.fillText('오늘 07:00 점검', x0, H*.09);
+      ctx.textAlign='right'; ctx.fillStyle='rgba(201,207,255,.6)'; ctx.fillText(`${names.length}곳`, x0+w, H*.09);
+      const scan = Math.min(1, t/.55) * names.length;
+      names.forEach((n,i) => {
+        const y = y0 + i*rh*1.12;
+        const done = i < scan;
+        const isA = done && i===alertRow && t > .55;
+        ctx.fillStyle = isA ? 'rgba(255,77,94,.16)' : 'rgba(255,255,255,.05)';
+        ctx.beginPath(); ctx.roundRect(x0,y,w,rh,rh*.25); ctx.fill();
+        if (isA){ ctx.strokeStyle=states[alertState][1]; ctx.lineWidth=2*DPR; ctx.stroke(); }
+        ctx.textAlign='left'; ctx.fillStyle='#e8eaff'; ctx.font=`600 ${m*.036}px Pretendard,system-ui,sans-serif`;
+        ctx.fillText(`(주)${n}`, x0+rh*.4, y+rh/2);
+        ctx.fillStyle='rgba(232,234,255,.45)'; ctx.font=`500 ${m*.03}px ui-monospace,Menlo,monospace`;
+        ctx.fillText(`${100+i*37}-${10+i*7}-*****`, x0+w*.42, y+rh/2);
+        const st = isA ? states[alertState] : states[0];
+        if (done){
+          ctx.textAlign='right'; ctx.fillStyle=st[1]; ctx.font=`800 ${m*.034}px Pretendard,system-ui,sans-serif`;
+          ctx.fillText(st[0], x0+w-rh*.4, y+rh/2);
+        } else if (Math.floor(scan)===i){
+          ctx.fillStyle='rgba(107,123,255,.9)'; ctx.fillRect(x0, y+rh-3*DPR, w*(scan-i), 3*DPR);
+        }
+      });
+      if (t > .6){
+        const a = Math.min(1,(t-.6)/.08), y = H*.9 - (1-a)*m*.05;
+        ctx.globalAlpha=a; ctx.fillStyle='#6b7bff'; ctx.beginPath(); ctx.roundRect(W*.18,y-m*.045,W*.64,m*.09,m*.045); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.font=`800 ${m*.036}px Pretendard,system-ui,sans-serif`;
+        ctx.fillText(`✉ 변동 1건 알림 메일 발송`, W/2, y); ctx.globalAlpha=1;
+      }
     };
   };
 

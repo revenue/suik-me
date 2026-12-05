@@ -17,6 +17,9 @@ export const PROJECTS = [
   { id: 'oneline', name: '한붓그리기', host: 'oneline.suik.me', color: '#2fc48d', kind: '한붓 논리 퍼즐 2종', short: 'Bend Line · Room Run',
     desc: '꺾임 표시에선 꺾고 막대에선 곧게 가는 Bend Line, 방에 들어가면 다 채워야 나올 수 있는 Room Run. 규칙 하나로 끝까지 논리로 풀리는 한붓 퍼즐 두 편입니다.',
     tags: ['Bend Line 148판', 'Room Run 138판', '힌트 무료'], cta: '퍼즐 고르기' },
+  { id: 'bizcheck', name: '거래처 지킴이', host: 'bizcheck.suik.me', color: '#6b7bff', kind: '거래처 휴·폐업·고용 급감 알림', short: '거래처 리스크 알림',
+    desc: '미수금이 부실채권이 되기 전에. 거래처 사업자번호 목록만 올리면 매일 국세청 상태조회로 휴·폐업을, 매월 국민연금 가입자 추이로 고용 급감을 점검해 달라진 곳만 이메일로 알려 드립니다.',
+    tags: ['매일 07:00 자동 점검', '공공데이터 기반', '설치 없음'], cta: '무료 체험 신청하기' },
 ];
 
 export const EXTRA = [

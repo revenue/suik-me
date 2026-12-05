@@ -10,6 +10,7 @@ export const ALL = [
   { name: 'Rust & Shine', host: 'rustshine.suik.me', color: '#e0612b', kind: '녹 벗기기 방치형' },
   { name: 'Color Stroke', host: 'colorstroke.suik.me', color: '#ff4d7d', kind: '색 한붓그리기 퍼즐' },
   { name: '한붓그리기', host: 'oneline.suik.me', color: '#2fc48d', kind: 'Bend Line · Room Run' },
+  { name: '거래처 지킴이', host: 'bizcheck.suik.me', color: '#6b7bff', kind: '거래처 휴·폐업 알림' },
 ];
 
 export const SITES = [
