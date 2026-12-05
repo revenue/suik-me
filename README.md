@@ -23,11 +23,12 @@ DNS는 Vercel DNS에 있고 `*.suik.me` 와일드카드가 Vercel을 가리키�
 node scripts/build.mjs               # .out/<주소>/ 에 모두 조립 (게임 빌드 포함)
 node scripts/build.mjs --no-games    # 소개 페이지·랜딩만 다시 (게임 dist는 그대로 복사)
 node scripts/build.mjs suik.me       # 하나만
-VERCEL_TOKEN=… bash scripts/deploy.sh            # .out 전부 프로덕션 배포
-VERCEL_TOKEN=… bash scripts/deploy.sh suik.me    # 하나만
+bash scripts/deploy.sh            # .out 전부 프로덕션 배포 (VERCEL_TOKEN 없으면 로그인된 CLI 사용)
+bash scripts/deploy.sh suik.me    # 하나만
 ```
 
 - 소개 페이지 문구: `sites/sites.mjs` (게임 설명은 hq `ventures/GAMES.md` 기준), 디자인: `sites/template.mjs`
 - 랜딩: `landing/index.html` 한 파일 (캔버스 애니메이션, 외부 라이브러리 없음)
 - 필요한 도구: Node 22, ImageMagick(`convert`)
 - `prism/`, `deck-asset-os/`는 예전 GitHub Pages 시절 파일로, 배포에 포함하지 않는다.
+- Vercel 프로젝트는 GitHub에 연결하지 않는다. 연결되면 이 저장소에 push할 때마다 루트(index.html 없음)가 배포돼 모든 사이트가 404가 된다. 배포는 항상 `.out/<주소>`에서 한다.
