@@ -9,7 +9,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { join, resolve } from 'node:path';
 import { SITES } from '../sites/sites.mjs';
 import { gamePage, onelinePage } from '../sites/template.mjs';
-import { renderLanding } from '../sites/landing.mjs';
+import { renderLanding, PROJECTS, EXTRA } from '../sites/landing.mjs';
+import { renderPages, GUIDES, INFO } from '../sites/pages.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -53,7 +54,20 @@ if (want('suik.me')) {
   const dir = fresh(join(out, 'suik.me'));
   cpSync(join(root, 'landing'), dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), renderLanding(readFileSync(join(root, 'landing', 'index.html'), 'utf8')));
-  seoFiles(dir, 'suik.me', ['/']);
+  const pages = renderPages();
+  for (const pg of pages) { mkdirSync(join(dir, pg.path), { recursive: true }); writeFileSync(join(dir, pg.path, 'index.html'), pg.html); }
+  seoFiles(dir, 'suik.me', ['/', ...pages.map((pg) => pg.path)]);
+  // 생성형 검색(GEO)용 요약: https://llmstxt.org 형식
+  writeFileSync(join(dir, 'llms.txt'), [
+    '# suik.me', '',
+    '> 개인 개발자 suik이 만드는 무료 웹 게임과 생활 도구 모음. 모두 가입·설치 없이 브라우저에서 바로 열리고, 게임 진행과 계산 입력값은 브라우저에만 저장된다.', '',
+    '## 게임과 도구', '',
+    ...[...PROJECTS, ...EXTRA].map((p) => `- [${p.name}](https://${p.host}/): ${p.desc ?? p.short}`), '',
+    '## 안내 글', '',
+    ...GUIDES.map((g) => `- [${g.short}](https://suik.me/guide/${g.slug}/): ${g.description}`), '',
+    '## 사이트 정보', '',
+    ...INFO.map((p) => `- [${p.title}](https://suik.me/info/${p.slug}/): ${p.description}`), '',
+  ].join('\n'));
   // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({
     redirects: [
