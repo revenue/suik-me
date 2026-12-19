@@ -29,6 +29,8 @@ export const EXTRA = [
   { name: 'Tested on Mac', short: 'Mac·터미널 가이드', host: 'mac.suik.me', color: '#c9c7d1' },
 ];
 
+import { GUIDES } from './pages.mjs';
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const pad = (n) => String(n).padStart(2, '0');
@@ -53,7 +55,8 @@ export function renderLanding(html) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': 'https://suik.me/#site', url: 'https://suik.me/', name: 'suik.me', inLanguage: 'ko' },
+      { '@type': 'WebSite', '@id': 'https://suik.me/#site', url: 'https://suik.me/', name: 'suik.me', inLanguage: 'ko', description: '가입·설치 없이 브라우저에서 바로 여는 무료 웹 게임과 생활 도구 모음', publisher: { '@id': 'https://suik.me/#author' } },
+      { '@type': 'Person', '@id': 'https://suik.me/#author', name: 'suik', url: 'https://suik.me/info/about/', sameAs: ['https://mac.suik.me/'] },
       { '@type': 'ItemList', name: 'suik.me 웹 게임과 생활 도구', itemListElement: all.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `https://${p.host}/` })) },
     ],
   };
@@ -64,6 +67,7 @@ export function renderLanding(html) {
   h = fill(h, 'rail', rail);
   h = fill(h, 'rows', rows);
   h = fill(h, 'marquee', words + words);
+  h = fill(h, 'guides', GUIDES.map((g, i) => `<a href="/guide/${g.slug}/" style="--accent:#c9c7d1"><span class="n">${pad(i + 1)}</span><span class="t">${esc(g.short)}</span><span class="u">읽기 →</span></a>`).join(''));
   h = fill(h, 'ld', `<script type="application/ld+json">${JSON.stringify(ld)}</script>`);
   return h;
 }
