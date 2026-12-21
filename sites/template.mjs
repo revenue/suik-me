@@ -150,6 +150,12 @@ footer a:hover{color:var(--ink)}
 `;
 }
 
+/** Google Play 링크. Play 표준 referrer 파라미터로 유입 출처를 남긴다 (2026-12-21, 실험 G-1221-06) */
+function playStore(id, campaign, label, cls = 'btn g') {
+  const href = `https://play.google.com/store/apps/details?id=${id}&amp;referrer=utm_source%3Dsuikme%26utm_medium%3Dweb%26utm_campaign%3D${campaign}`;
+  return `<a class="${cls}" href="${href}" rel="noopener" onclick="gtag('event','play_store_click',{app_id:'${id}',placement:'${campaign}'})">${esc(label)} ↗</a>`;
+}
+
 function words(t) {
   return t.split(' ').map((w, i) => `<span class="w" style="animation-delay:${i * 90}ms">${esc(w)}</span>`).join(' ');
 }
@@ -186,8 +192,8 @@ export function gamePage(s) {
     <h1>${words(s.title)}</h1>
     <p class="tag">${esc(s.tagline)}</p>
     <p class="lead">${esc(s.lead)}</p>
-    <div class="ctas"><a class="btn p pulse" href="/play/">${play} 무료로 바로 플레이</a><a class="btn g" href="#how">규칙 먼저 보기 ${arrow}</a></div>
-    <p class="micro">가입·설치 없음 · PC와 모바일 · 진행은 이 기기에 자동 저장</p>
+    <div class="ctas"><a class="btn p pulse" href="/play/">${play} 무료로 바로 플레이</a><a class="btn g" href="#how">규칙 먼저 보기 ${arrow}</a>${s.play ? playStore(s.play, s.host.split('.')[0] + '-hero', 'Google Play에서 앱 받기') : ''}</div>
+    <p class="micro">가입·설치 없음 · PC와 모바일 · 진행은 이 기기에 자동 저장${s.play ? ' · 안드로이드 앱도 있어요' : ''}</p>
     <div class="stats">${s.stats.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
   </div><a class="art" href="/play/" aria-label="${esc(s.title)} 플레이"><img src="/cover.jpg" width="1920" height="1080" alt="${esc(s.title)} 게임 화면 대표 그림"></a></div>
 </header>
@@ -202,6 +208,7 @@ export function gamePage(s) {
   <div class="card rv kbd"><h3>조작</h3><ul>${s.controls.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>
   <div class="card rv kbd"><h3>팁</h3><ul>${s.tips.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>
 </div></section>
+${s.play ? `<section class="blk rv"><h2>휴대폰에서는 <em>앱으로</em></h2><p style="color:var(--mute);margin:0 0 18px">같은 게임을 Google Play에서 안드로이드 앱으로 받을 수 있어요. 홈 화면에서 바로 열립니다. 앱 진행 기록은 웹과 따로 저장돼요.</p><div class="ctas" style="opacity:1;animation:none">${playStore(s.play, s.host.split('.')[0] + '-bottom', 'Google Play에서 다운로드', 'btn p')}</div></section>` : ''}
 <section class="blk rv"><h2>게임 포털에서도 <em>만날 수 있어요</em></h2><div class="chips">${s.elsewhere.map(([n, u]) => `<a href="${u}" rel="noopener">${esc(n)} ↗</a>`).join('')}</div></section>
 ${moreGames(s)}
 ${footer(s)}
@@ -236,7 +243,7 @@ size();addEventListener('resize',size);let last=0;function loop(n){if(n-last>130
     <p class="tag">${esc(s.tagline)}</p>
     <p class="lead">${esc(s.lead)}</p>
     <div class="ctas">${s.games.map((g) => `<a class="btn p" style="--a:${g.color}" href="/${g.slug}/">${play} ${esc(g.name)} 플레이</a>`).join('')}</div>
-    <p class="micro">가입·설치 없음 · PC와 모바일 · 무료 힌트 · 진행은 이 기기에 자동 저장</p>
+    <p class="micro">가입·설치 없음 · PC와 모바일 · 무료 힌트 · 진행은 이 기기에 자동 저장${s.games.some((g) => g.play) ? ' · 두 퍼즐 모두 안드로이드 앱도 있어요' : ''}</p>
     <div class="stats">${s.stats.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
   </div>
 </header>
@@ -248,7 +255,7 @@ ${s.games.map((g) => `<article class="game rv" style="--g:${g.color}">
     <h3>${esc(g.name)}</h3><div class="sub">${esc(g.sub)}</div>
     <ol style="margin:18px 0 0;padding-left:20px;line-height:1.75;color:rgba(246,243,238,.82)">${g.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>
     <p style="color:var(--mute);margin:14px 0 0">팁: ${esc(g.tip)}</p>
-    <div class="ctas" style="opacity:1;animation:none"><a class="btn p" href="/${g.slug}/">${play} ${esc(g.name)} 플레이</a></div>
+    <div class="ctas" style="opacity:1;animation:none"><a class="btn p" href="/${g.slug}/">${play} ${esc(g.name)} 플레이</a>${g.play ? playStore(g.play, g.slug, 'Google Play 앱') : ''}</div>
   </div>
 </article>`).join('')}
 </div></section>

@@ -1,5 +1,6 @@
 // 서브도메인별 소개 페이지 내용. scripts/build.mjs 가 읽어 .out/<host>/ 를 만든다.
 // 게임 설명은 hq 저장소 ventures/GAMES.md (2026-12-05) 기준. 게임 코드에서 확인한 값만 적는다.
+// play: Google Play 패키지 ID. 있으면 소개 페이지에 Play 링크가 붙는다 (Play에 공개 중인 앱만).
 
 export const GA_ID = 'G-7V7PNG5749';
 
@@ -119,6 +120,7 @@ export const SITES = [
     repo: 'game-templates',
     build: { cmd: 'npm run build --workspace templates/block-puzzle', dist: 'templates/block-puzzle/dist' },
     media: { cover: 'marketing/gridfit/v1.1/y8/promo-landscape-1920x1080.jpg', video: 'marketing/gridfit/v1.1/y8/gameplay-1280x720.mp4', square: 'marketing/gridfit/icon-80x80.png' },
+    play: 'me.suik.gridfit',
     title: 'Gridfit',
     en: 'Gridfit',
     seoTitle: 'Gridfit | 블록 퍼즐 무료 웹 게임, 36단계 여정 모드',
@@ -158,7 +160,7 @@ export const SITES = [
     stats: [['2', '퍼즐'], ['280+', '수록 판'], ['무료', '힌트·되돌리기']],
     games: [
       {
-        slug: 'bend-line', name: 'Bend Line', sub: 'One Line Logic', color: '#2fa36b', light: '#efe9df',
+        slug: 'bend-line', play: 'me.suik.bendline', name: 'Bend Line', sub: 'One Line Logic', color: '#2fa36b', light: '#efe9df',
         build: { cmd: 'APP=bend-line TARGET=web npx vite build', dist: 'apps/bend-line/dist-web' },
         media: { feature: 'store/bend-line/out/feature-graphic-1024x500.png', icon: 'store/bend-line/out/icon-512-play.png',
           shots: ['store/bend-line/out/android-1-rule.png', 'store/bend-line/out/android-2-marks.png', 'store/bend-line/out/android-3-hard.png'] },
@@ -166,7 +168,7 @@ export const SITES = [
         tip: '단서 칸의 꺾임과 직진부터 확정하고, 막히면 Check로 어디까지 맞는지 확인하세요.',
       },
       {
-        slug: 'room-run', name: 'Room Run', sub: 'One Line Rooms', color: '#3a5bd9', light: '#e9edf7',
+        slug: 'room-run', play: 'me.suik.roomrun', name: 'Room Run', sub: 'One Line Rooms', color: '#3a5bd9', light: '#e9edf7',
         build: { cmd: 'APP=room-run TARGET=web npx vite build', dist: 'apps/room-run/dist-web' },
         media: { feature: 'store/room-run/out/feature-graphic-1024x500.png', icon: 'store/room-run/out/icon-512-play.png',
           shots: ['store/room-run/out/android-1-rule.png', 'store/room-run/out/android-2-rooms.png', 'store/room-run/out/android-3-hard.png'] },
