@@ -20,6 +20,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!--@ld-->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7V7PNG5749"></script>
+<script>document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.season a');if(a&&window.gtag)gtag('event','season_click',{campaign:'season-seollal-2027',target:a.dataset.season,transport_type:'beacon'})});</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-7V7PNG5749",{content_group:"suik_root"});</script>
 <style>
 :root{
@@ -61,6 +62,12 @@ nav.top .links a:hover{opacity:1}
 .quick a small{font-weight:500;font-size:12.5px;color:var(--mute)}
 .quick a:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(18,18,25,.92)}
 @media(max-width:640px){.quick a small{display:none}}
+.season{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;margin:16px auto 0;max-width:640px;padding:10px 14px;border-radius:18px;background:rgba(18,18,25,.8);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));pointer-events:auto;opacity:0;animation:fade 1s 1.4s forwards;font-size:14.5px}
+.season .lb{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.season b{font-weight:800;margin-right:4px}
+.season a{padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.06);font-weight:600;transition:background .3s}
+.season a:hover{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+@media(max-width:640px){.hero{height:auto;min-height:100svh;padding:90px 0 70px}.season{font-size:13.5px;padding:9px 10px}}
 .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
 .scroll-hint i{display:block;width:1px;height:42px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s infinite}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -164,6 +171,7 @@ footer a:hover{color:var(--ink)}
     <h1 id="wordmark" aria-label="suik.me">suik<span class="dot">.</span>me</h1>
     <p><strong style="color:var(--ink);font-weight:700">가입도 설치도 없이, 지금 바로 여는 웹 게임과 생활 도구.</strong><br>윷놀이 보드게임, 한붓그리기 퍼즐, 녹 벗기기 게임부터 나이·음력 계산기, 거래처 휴·폐업 알림까지.</p>
     <nav class="quick" aria-label="바로 가기"><!--@quick--></nav>
+    <!--@season-->
   </div>
   <div class="scroll-hint">Scroll<i></i></div>
 </header>

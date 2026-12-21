@@ -25,6 +25,17 @@ export const PROJECTS = [
     tags: ['매일 07:00 자동 점검', '공공데이터 기반', '설치 없음'], cta: '무료 체험 신청하기' },
 ];
 
+// 첫 화면 "지금 시즌" 줄. until(그날 포함)이 지나 빌드하면 빠진다. 링크는 날셈 실제 공개 쪽만 (실험 G-1221-12)
+export const SEASON = {
+  label: '지금 시즌', title: '2027 설 준비', until: '2027-02-09', campaign: 'season-seollal-2027',
+  links: [
+    { name: '세뱃돈 계산', path: '/sebaetdon/' },
+    { name: '설 선물 예산', path: '/seollal-gift-2027/' },
+    { name: '차례상 비용', path: '/charye-cost/' },
+    { name: '설 연휴 계산', path: '/seollal-2027/' },
+  ],
+};
+
 export const EXTRA = [
   { name: 'Tested on Mac', short: 'Mac·터미널 가이드', host: 'mac.suik.me', color: '#c9c7d1' },
 ];
@@ -57,9 +68,14 @@ export function renderLanding(html) {
       { '@type': 'ItemList', name: 'suik.me 웹 게임과 생활 도구', itemListElement: all.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `https://${p.host}/` })) },
     ],
   };
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
+  const season = SEASON && today <= SEASON.until
+    ? `<div class="season" style="--accent:#ff5a4e"><span class="lb">${esc(SEASON.label)}</span><b>${esc(SEASON.title)}</b>${SEASON.links.map((l) => `<a href="https://nalsem.suik.me${l.path}?utm_source=suikme&amp;utm_medium=web&amp;utm_campaign=${SEASON.campaign}" data-season="${l.path.replace(/\//g, '')}">${esc(l.name)}</a>`).join('')}</div>`
+    : '';
   const fill = (h, k, v) => { if (!h.includes(`<!--@${k}-->`)) throw new Error(`랜딩에 <!--@${k}--> 자리가 없습니다`); return h.replace(`<!--@${k}-->`, v); };
   let h = html;
   h = fill(h, 'quick', quick);
+  h = fill(h, 'season', season);
   h = fill(h, 'work', work);
   h = fill(h, 'rail', rail);
   h = fill(h, 'rows', rows);
