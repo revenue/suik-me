@@ -39,6 +39,9 @@ const img = (src, dst, opts) => execSync(`convert "${src}" ${opts} "${dst}"`);
 const vercelJson = (extra = {}) => JSON.stringify(extra, null, 2);
 const CACHE = { headers: [{ source: '/(.*)\\.(jpg|png|mp4|js|css|webp|ogg|mp3|wav)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }] };
 
+/** 끝 빗금 없는 /play 는 HTML의 ./assets/… 를 루트에서 찾아 화면이 깨지므로 /play/ 로 보낸다 (utm 쿼리는 Vercel이 유지) */
+const slashRedirects = (slugs) => ({ redirects: slugs.map((p) => ({ source: `/${p}`, destination: `/${p}/`, permanent: true })) });
+
 function fresh(dir) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); return dir; }
 
 function gameBuild(repoDir, build) {
@@ -94,6 +97,6 @@ for (const s of SITES) {
     writeFileSync(join(dir, 'index.html'), gamePage(s));
     seoFiles(dir, s.host, ['/']);
   }
-  writeFileSync(join(dir, 'vercel.json'), vercelJson(CACHE));
+  writeFileSync(join(dir, 'vercel.json'), vercelJson({ ...CACHE, ...slashRedirects(s.games ? s.games.map((g) => g.slug) : ['play']) }));
   console.log('✓', s.host);
 }

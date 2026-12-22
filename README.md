@@ -26,6 +26,7 @@ node scripts/build.mjs --no-games    # 소개 페이지·랜딩만 다시 (게�
 node scripts/build.mjs suik.me       # 하나만
 bash scripts/deploy.sh            # .out 전부 프로덕션 배포 (VERCEL_TOKEN 없으면 로그인된 CLI 사용)
 bash scripts/deploy.sh suik.me    # 하나만
+node scripts/check-live.mjs       # 공개 게임 주소를 빗금 없이/있이/utm 붙여 열어 js·css까지 확인 (deploy.sh 끝에서도 돈다)
 ```
 
 - 소개 페이지 문구: `sites/sites.mjs` (게임 설명은 hq `ventures/GAMES.md` 기준), 디자인: `sites/template.mjs`

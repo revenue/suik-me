@@ -19,3 +19,4 @@ for host in "${hosts[@]}"; do
     && npx -y vercel@latest git disconnect --yes --scope "$SCOPE" ${AUTH[@]+"${AUTH[@]}"} >/dev/null 2>&1 || true)
   (cd "$dir" && npx -y vercel@latest deploy --prod --yes --scope "$SCOPE" ${AUTH[@]+"${AUTH[@]}"})
 done
+node scripts/check-live.mjs "${hosts[@]}"   # 공개 게임 주소의 js·css까지 확인 (실패하면 종료 코드 1)
