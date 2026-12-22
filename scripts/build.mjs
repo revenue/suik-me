@@ -56,7 +56,7 @@ if (want('suik.me')) {
   const dir = fresh(join(out, 'suik.me'));
   cpSync(join(root, 'landing'), dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), renderLanding(readFileSync(join(root, 'landing', 'index.html'), 'utf8')));
-  seoFiles(dir, 'suik.me', ['/']);
+  seoFiles(dir, 'suik.me', ['/', '/amigurumi-calculator/']);
   // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({
     redirects: [

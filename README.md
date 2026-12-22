@@ -4,7 +4,7 @@ suik.me 랜딩 페이지와 게임 서브도메인 사이트. 모두 Vercel(팀 
 
 | 주소 | Vercel 프로젝트 | 내용 | 원본 |
 |---|---|---|---|
-| suik.me | `suik-me` | 모션 그래픽 랜딩 (`landing/`), 앱 개인정보처리방침 `/apps/*/privacy`, `ads.txt`, `app-ads.txt` | 이 저장소 |
+| suik.me | `suik-me` | 모션 그래픽 랜딩 (`landing/`), 아미구루미 도안 계산기 `/amigurumi-calculator/`(시험 `node --test tests/amigurumi/engine.test.mjs`), 앱 개인정보처리방침 `/apps/*/privacy`, `ads.txt`, `app-ads.txt` | 이 저장소 |
 | gamtori.suik.me | `suik-gamtori` | 겜토리 소개 + `/play/` | `revenue/boardgame-world` |
 | rustshine.suik.me | `suik-rustshine` | Rust & Shine 소개 + `/play/` | `revenue/rust-shine` |
 | colorstroke.suik.me | `suik-colorstroke` | Color Stroke 소개 + `/play/` | `revenue/web-game-portals` |
