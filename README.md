@@ -31,6 +31,7 @@ node scripts/check-live.mjs       # 공개 게임 주소를 빗금 없이/있이
 
 - 소개 페이지 문구: `sites/sites.mjs` (게임 설명은 hq `ventures/GAMES.md` 기준), 디자인: `sites/template.mjs`
 - 랜딩: `landing/index.html` (틀, 캔버스 애니메이션) + `sites/landing.mjs` (프로젝트 목록·문구). 빌드가 `<!--@…-->` 자리에 목록을 HTML로 미리 그려 넣는다(검색엔진이 JS 없이 읽도록). 틀만 브라우저로 열면 목록이 비어 보인다
+- 도구 찾기 `/tools/`: `sites/tools.mjs` (분류·설명·디자인). 날셈에 쪽을 더하면 여기에도 한 줄 넣고 `node scripts/check-tools.mjs`로 빠진 쪽·죽은 링크를 확인한다
 - SEO: 빌드가 사이트마다 `robots.txt`·`sitemap.xml`, 구조화 데이터(JSON-LD)를 만들고, 게임 빌드 화면(`/play/` 등)은 `noindex`로 소개 페이지에 검색을 모은다
 - 필요한 도구: Node 22, ImageMagick(`convert`)
 - `prism/`, `deck-asset-os/`는 예전 GitHub Pages 시절 파일로, 배포에 포함하지 않는다.

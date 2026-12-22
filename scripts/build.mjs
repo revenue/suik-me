@@ -10,6 +10,7 @@ import { join, resolve } from 'node:path';
 import { SITES } from '../sites/sites.mjs';
 import { gamePage, onelinePage } from '../sites/template.mjs';
 import { renderLanding } from '../sites/landing.mjs';
+import { toolsPage } from '../sites/tools.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -56,7 +57,9 @@ if (want('suik.me')) {
   const dir = fresh(join(out, 'suik.me'));
   cpSync(join(root, 'landing'), dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), renderLanding(readFileSync(join(root, 'landing', 'index.html'), 'utf8')));
-  seoFiles(dir, 'suik.me', ['/', '/amigurumi-calculator/']);
+  mkdirSync(join(dir, 'tools'), { recursive: true });
+  writeFileSync(join(dir, 'tools', 'index.html'), toolsPage());
+  seoFiles(dir, 'suik.me', ['/', '/tools/', '/amigurumi-calculator/']);
   // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({
     redirects: [

@@ -145,6 +145,9 @@ nav.top .links a:hover{opacity:1}
 .rows .u{font:500 14px ui-monospace,Menlo,monospace;color:var(--mute)}
 @media(max-width:640px){.rows a{grid-template-columns:36px 1fr}.rows .u{grid-column:2;margin-top:-8px}}
 
+.index .all{margin:28px 0 0;font-size:18px;font-weight:700}
+.index .all a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--c-color)}
+
 footer{max-width:1280px;margin:0 auto;padding:40px clamp(20px,5vw,48px) 60px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
 footer a:hover{color:var(--ink)}
 
@@ -162,6 +165,7 @@ footer a:hover{color:var(--ink)}
     <a href="#work">Work</a>
     <a href="#index">Index</a>
     <a href="https://mac.suik.me/">Tested on Mac ↗</a>
+    <a href="/tools/">도구 찾기</a>
   </div>
 </nav>
 
@@ -194,11 +198,12 @@ footer a:hover{color:var(--ink)}
 <section class="index" id="index">
   <h2>바로 가기</h2>
   <div class="rows" id="rows"><!--@rows--></div>
+  <p class="all"><a href="/tools/">계산기와 게임을 하려는 일별로 찾기</a></p>
 </section>
 
 <footer>
   <span>© 2026 suik.me</span>
-  <span><a href="/amigurumi-calculator/" lang="en">Amigurumi calculator</a> · <a href="https://mac.suik.me/contact/">문의</a></span>
+  <span><a href="/tools/">도구 찾기</a> · <a href="/amigurumi-calculator/" lang="en">Amigurumi calculator</a> · <a href="https://mac.suik.me/contact/">문의</a></span>
 </footer>
 
 <script>
