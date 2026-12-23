@@ -3,7 +3,7 @@
 //   node scripts/build.mjs              모두 (게임 빌드 포함)
 //   node scripts/build.mjs --no-games   소개 페이지·랜딩만 (이미 빌드된 dist를 복사)
 //   node scripts/build.mjs suik.me      하나만
-// 필요: ImageMagick(convert)
+// 필요: ImageMagick(convert), ffmpeg
 import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -20,11 +20,12 @@ function seoFiles(dir, host, paths) {
   writeFileSync(join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     paths.map((p) => `  <url><loc>https://${host}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 }
-/** 게임 빌드의 index.html(포털용, 영어 제목뿐)은 소개 페이지와 겹치므로 검색 결과에서 빼고 소개 페이지로 잇는다 */
+/** 게임 빌드의 index.html(포털용, 영어 제목뿐)은 소개 페이지와 겹치므로 검색 결과에서 빼고 소개 페이지로 잇는다.
+ * 탭 제목은 게임 이름만 쓴다: 해외 사용권 구매자도 이 주소를 연다 */
 function tagPlay(file, host, intro, title) {
   let h = readFileSync(file, 'utf8');
   h = h.replace('<head>', `<head>\n    <meta name="robots" content="noindex, follow">`);
-  h = h.replace(/<title>[^<]*<\/title>/, `<title>${title} 플레이</title>`);
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
   writeFileSync(file, h);
 }
 
@@ -38,6 +39,8 @@ const want = (h) => only.length === 0 || only.includes(h);
 
 const sh = (cmd, cwd) => execSync(cmd, { cwd, stdio: 'inherit', env: { ...process.env } });
 const img = (src, dst, opts) => execSync(`convert "${src}" ${opts} "${dst}"`);
+/** 소개 페이지용 영상: 720p로 줄이고 앞부분부터 재생되게 한다 */
+const webVideo = (src, dst) => execSync(`ffmpeg -v error -y -i "${src}" -an -vf "scale=1280:-2:out_range=tv,format=yuv420p" -r 30 -c:v libx264 -crf 25 -preset slow -movflags +faststart "${dst}"`);
 const vercelJson = (extra = {}) => JSON.stringify(extra, null, 2);
 const CACHE = { headers: [{ source: '/(.*)\\.(jpg|png|mp4|js|css|webp|ogg|mp3|wav)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] }] };
 
@@ -102,7 +105,7 @@ for (const s of SITES) {
     img(join(repo, s.media.cover), join(dir, 'cover.jpg'), '-resize 1920x -quality 80');
     img(join(repo, s.media.cover), join(dir, 'og.jpg'), '-resize 1200x630^ -gravity center -extent 1200x630 -quality 85');
     img(join(repo, s.media.square), join(dir, 'icon.png'), '-resize 64x64');
-    cpSync(join(repo, s.media.video), join(dir, 'preview.mp4'));
+    webVideo(join(repo, s.media.video), join(dir, 'preview.mp4'));
     writeFileSync(join(dir, 'index.html'), gamePage(s));
     seoFiles(dir, s.host, ['/']);
   }
