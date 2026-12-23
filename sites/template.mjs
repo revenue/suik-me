@@ -156,6 +156,19 @@ function playStore(id, campaign, label, cls = 'btn g') {
   return `<a class="${cls}" href="${href}" rel="noopener" onclick="gtag('event','play_store_click',{app_id:'${id}',placement:'${campaign}'})">${esc(label)} ↗</a>`;
 }
 
+/**
+ * 플레이 화면(/bend-line/ 등) 맨 아래 앱 설치 띠. 게임이 --banner-h만큼 아래를 비우므로(#stage) 판·단추와 겹치지 않는다.
+ * 잘못 눌리지 않게 띠 전체가 아니라 가운데 알약만 링크다. 설치할 수 없는 iPhone·iPad에서는 띠를 없앤다.
+ * 옛 브라우저도 여는 화면이라 inset·gap·min() 같은 새 CSS를 쓰지 않는다.
+ */
+export function withAppBar(html, g) {
+  const href = `https://play.google.com/store/apps/details?id=${g.play}&amp;referrer=utm_source%3Dsuikme%26utm_medium%3Dweb%26utm_campaign%3D${g.slug}-play`;
+  const css = `<style>html.app-bar{--banner-h:48px}#app-bar{display:none}.app-bar #app-bar{display:block;position:fixed;left:0;right:0;bottom:0;height:47px;padding-bottom:env(safe-area-inset-bottom,0px);text-align:center;background:${g.light};border-top:1px solid rgba(0,0,0,.1)}#app-bar a{display:inline-block;margin-top:6px;padding:0 18px;height:35px;line-height:35px;border-radius:18px;background:${g.color};color:#fff;font:700 14px/35px system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-decoration:none}</style>
+    <script>if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.className='app-bar'</script>`;
+  const bar = `<div id="app-bar"><a href="${href}" target="_blank" rel="noopener">안드로이드 앱 받기 · Google Play</a></div>`;
+  return html.replace('</head>', `  ${css}\n  </head>`).replace('</body>', `  ${bar}\n  </body>`);
+}
+
 function words(t) {
   return t.split(' ').map((w, i) => `<span class="w" style="animation-delay:${i * 90}ms">${esc(w)}</span>`).join(' ');
 }

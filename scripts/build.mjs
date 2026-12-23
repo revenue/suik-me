@@ -8,7 +8,7 @@ import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SITES } from '../sites/sites.mjs';
-import { gamePage, onelinePage } from '../sites/template.mjs';
+import { gamePage, onelinePage, withAppBar } from '../sites/template.mjs';
 import { renderLanding } from '../sites/landing.mjs';
 import { toolsPage } from '../sites/tools.mjs';
 
@@ -81,6 +81,8 @@ for (const s of SITES) {
     for (const g of s.games) {
       cpSync(gameBuild(repo, g.build), join(dir, g.slug), { recursive: true });
       tagPlay(join(dir, g.slug, 'index.html'), s.host, '/', g.name);
+      const page = join(dir, g.slug, 'index.html');
+      if (g.play) writeFileSync(page, withAppBar(readFileSync(page, 'utf8'), g));
       mkdirSync(join(dir, 'img'), { recursive: true });
       g.media.shots.forEach((p, i) => img(join(repo, p), join(dir, 'img', `${g.slug}-${i + 1}.jpg`), '-resize x900 -quality 82'));
       img(join(repo, g.media.icon), join(dir, 'img', `${g.slug}-icon.png`), '-resize 128x128');
