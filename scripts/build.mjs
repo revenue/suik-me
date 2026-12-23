@@ -11,6 +11,7 @@ import { SITES } from '../sites/sites.mjs';
 import { gamePage, onelinePage, withAppBar } from '../sites/template.mjs';
 import { renderLanding } from '../sites/landing.mjs';
 import { toolsPage } from '../sites/tools.mjs';
+import { aboutPage } from '../sites/about.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -59,13 +60,16 @@ if (want('suik.me')) {
   writeFileSync(join(dir, 'index.html'), renderLanding(readFileSync(join(root, 'landing', 'index.html'), 'utf8')));
   mkdirSync(join(dir, 'tools'), { recursive: true });
   writeFileSync(join(dir, 'tools', 'index.html'), toolsPage());
-  seoFiles(dir, 'suik.me', ['/', '/tools/', '/amigurumi-calculator/']);
-  // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301
+  mkdirSync(join(dir, 'about'), { recursive: true });
+  writeFileSync(join(dir, 'about', 'index.html'), aboutPage());
+  seoFiles(dir, 'suik.me', ['/', '/tools/', '/about/', '/amigurumi-calculator/']);
+  // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301.
+  // /about/ 은 2026-12-23부터 suik.me 자체 소개 쪽이라 뺐다 (블로그 소개는 그 안에서 링크)
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({
     redirects: [
       // :rest(.*) 는 끝 슬래시까지 받는다 (/posts/git-undo/ 처럼). :rest* 는 끝 슬래시 경로를 놓쳐 404가 났다.
-      { source: '/:section(posts|about|contact|privacy|terms|projects)', destination: 'https://mac.suik.me/:section/', statusCode: 301 },
-      { source: '/:section(posts|about|contact|privacy|terms|projects)/:rest(.*)', destination: 'https://mac.suik.me/:section/:rest', statusCode: 301 },
+      { source: '/:section(posts|contact|privacy|terms|projects)', destination: 'https://mac.suik.me/:section/', statusCode: 301 },
+      { source: '/:section(posts|contact|privacy|terms|projects)/:rest(.*)', destination: 'https://mac.suik.me/:section/:rest', statusCode: 301 },
       { source: '/:file(rss.xml|sitemap-index.xml|sitemap-0.xml)', destination: 'https://mac.suik.me/:file', statusCode: 301 },
     ],
   }, null, 2));

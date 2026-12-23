@@ -13,7 +13,7 @@ suik.me 랜딩 페이지와 게임 서브도메인 사이트. 모두 Vercel(팀 
 | nalsem.suik.me | (GitHub Pages) | 날셈 | `revenue/nalsem` |
 | mac.suik.me | `testedonmac` | Tested on Mac 블로그 (2026-12-05 suik.me에서 이전) | `revenue/testedonmac` |
 
-suik.me의 예전 블로그 주소(`/posts/…`, `/about/` 등, `rss.xml`, 사이트맵)는 `mac.suik.me`의 같은 경로로 301 리디렉트한다 (`scripts/build.mjs`가 만드는 `vercel.json`).
+suik.me의 예전 블로그 주소(`/posts/…`, `/contact/` 등, `rss.xml`, 사이트맵)는 `mac.suik.me`의 같은 경로로 301 리디렉트한다 (`scripts/build.mjs`가 만드는 `vercel.json`).
 DNS는 Vercel DNS에 있고 `*.suik.me` 와일드카드가 Vercel을 가리키므로, 새 서브도메인은 Vercel 프로젝트에 도메인만 붙이면 열린다.
 
 ## 빌드와 배포
@@ -32,6 +32,7 @@ node scripts/check-live.mjs       # 공개 게임 주소를 빗금 없이/있이
 - 소개 페이지 문구: `sites/sites.mjs` (게임 설명은 hq `ventures/GAMES.md` 기준), 디자인: `sites/template.mjs`
 - 랜딩: `landing/index.html` (틀, 캔버스 애니메이션) + `sites/landing.mjs` (프로젝트 목록·문구). 빌드가 `<!--@…-->` 자리에 목록을 HTML로 미리 그려 넣는다(검색엔진이 JS 없이 읽도록). 틀만 브라우저로 열면 목록이 비어 보인다
 - 도구 찾기 `/tools/`: `sites/tools.mjs` (분류·설명·디자인). 날셈에 쪽을 더하면 여기에도 한 줄 넣고 `node scripts/check-tools.mjs`로 빠진 쪽·죽은 링크를 확인한다
+- 소개와 운영 원칙 `/about/`: `sites/about.mjs`. 통계·광고 코드, 저장 방식, 계산 기준이 바뀌면 함께 고친다
 - SEO: 빌드가 사이트마다 `robots.txt`·`sitemap.xml`, 구조화 데이터(JSON-LD)를 만들고, 게임 빌드 화면(`/play/` 등)은 `noindex`로 소개 페이지에 검색을 모은다
 - 필요한 도구: Node 22, ImageMagick(`convert`)
 - `prism/`, `deck-asset-os/`는 예전 GitHub Pages 시절 파일로, 배포에 포함하지 않는다.
