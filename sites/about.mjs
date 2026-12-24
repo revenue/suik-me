@@ -34,39 +34,8 @@ const PRIVACY = [
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ko = (d) => d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1년 $2월 $3일');
 
-export function aboutPage() {
-  const url = 'https://suik.me/about/';
-  const title = '소개와 운영 원칙 | suik.me';
-  const desc = 'suik.me를 누가 만드는지, 계산기는 어떤 공식 자료를 따르는지, 넣은 값은 어디에 남는지, 틀린 계산은 어떻게 고치는지 적었습니다.';
-  const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'AboutPage', '@id': url, url, name: '소개와 운영 원칙', description: desc, inLanguage: 'ko', dateModified: UPDATED, isPartOf: { '@id': 'https://suik.me/#site' }, about: { '@id': 'https://suik.me/#org' } },
-    { '@type': 'Organization', '@id': 'https://suik.me/#org', name: '와이제이스토어', url: 'https://suik.me/', email: 'suik79@gmail.com', founder: { '@type': 'Person', name: '정수익' } },
-    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'suik.me', item: 'https://suik.me/' }, { '@type': 'ListItem', position: 2, name: '소개와 운영 원칙', item: url }] },
-  ] };
-  return `<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${url}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="suik.me">
-<meta property="og:image" content="https://suik.me/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0b10">
-<meta name="google-adsense-account" content="ca-pub-2298882938781262">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2298882938781262" crossorigin="anonymous"></script>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{content_group:"suik_about"});</script>
-<style>
+/** 소개·업데이트 기록이 같이 쓰는 글 페이지 모양 */
+export const PAGE_CSS = `
 :root{--bg:#0b0b10;--ink:#f3f1ec;--soft:#cfcdd6;--mute:#a3a1ad;--line:#2b2a35;--accent:#ff4d7d;
   font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -99,7 +68,41 @@ footer a:hover{color:var(--ink)}
   section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 40px;padding:44px 0}
   h2{margin:0}
 }
-</style>
+`;
+
+export function aboutPage() {
+  const url = 'https://suik.me/about/';
+  const title = '소개와 운영 원칙 | suik.me';
+  const desc = 'suik.me를 누가 만드는지, 계산기는 어떤 공식 자료를 따르는지, 넣은 값은 어디에 남는지, 틀린 계산은 어떻게 고치는지 적었습니다.';
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'AboutPage', '@id': url, url, name: '소개와 운영 원칙', description: desc, inLanguage: 'ko', dateModified: UPDATED, isPartOf: { '@id': 'https://suik.me/#site' }, about: { '@id': 'https://suik.me/#org' } },
+    { '@type': 'Organization', '@id': 'https://suik.me/#org', name: '와이제이스토어', url: 'https://suik.me/', email: 'suik79@gmail.com', founder: { '@type': 'Person', name: '정수익' } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'suik.me', item: 'https://suik.me/' }, { '@type': 'ListItem', position: 2, name: '소개와 운영 원칙', item: url }] },
+  ] };
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="suik.me">
+<meta property="og:image" content="https://suik.me/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b10">
+<meta name="google-adsense-account" content="ca-pub-2298882938781262">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2298882938781262" crossorigin="anonymous"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}",{content_group:"suik_about"});</script>
+<style>${PAGE_CSS}</style>
 </head>
 <body>
 <header class="wrap top"><a href="/">suik.me</a></header>
@@ -120,7 +123,7 @@ ${BASIS.map(([a, b, c, p]) => `<div><dt><a href="${N}${p}">${esc(a)}</a></dt><dd
 </div></section>
 
 <section id="fixes"><h2>틀리면 어떻게 하나</h2><div>
-<p>공식 자료와 대조해서 고칩니다. 최근에 찾아서 고친 오류입니다.</p>
+<p>공식 자료와 대조해서 고칩니다. 최근에 찾아서 고친 오류입니다. 더 많은 내역은 <a href="/updates/">업데이트 기록</a>에 있습니다.</p>
 <dl>
 ${FIXES.map(([d, a, b, p]) => `<div><dt><a href="${N}${p}">${esc(a)}</a></dt><dd>${esc(b)}</dd><dd class="m"><time datetime="${d}">${ko(d)}</time> 수정</dd></div>`).join('\n')}
 </dl>
@@ -143,7 +146,7 @@ ${PRIVACY.map(([a, b, c, u]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd>${c ? 
 <p>마지막 확인일: <time datetime="${UPDATED}">${ko(UPDATED)}</time></p>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 suik.me</span><a href="/">처음으로</a><a href="/tools/">도구 찾기</a><a href="${N}/">날셈</a></div></footer>
+<footer><div class="wrap"><span>© 2026 suik.me</span><a href="/">처음으로</a><a href="/tools/">도구 찾기</a><a href="/updates/">업데이트 기록</a><a href="${N}/">날셈</a></div></footer>
 </body>
 </html>
 `;

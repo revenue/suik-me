@@ -12,6 +12,7 @@ import { gamePage, onelinePage, withAppBar } from '../sites/template.mjs';
 import { renderLanding } from '../sites/landing.mjs';
 import { toolsPage } from '../sites/tools.mjs';
 import { aboutPage } from '../sites/about.mjs';
+import { updatesPage } from '../sites/updates.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -65,7 +66,9 @@ if (want('suik.me')) {
   writeFileSync(join(dir, 'tools', 'index.html'), toolsPage());
   mkdirSync(join(dir, 'about'), { recursive: true });
   writeFileSync(join(dir, 'about', 'index.html'), aboutPage());
-  seoFiles(dir, 'suik.me', ['/', '/tools/', '/about/', '/amigurumi-calculator/']);
+  mkdirSync(join(dir, 'updates'), { recursive: true });
+  writeFileSync(join(dir, 'updates', 'index.html'), updatesPage());
+  seoFiles(dir, 'suik.me', ['/', '/tools/', '/about/', '/updates/', '/amigurumi-calculator/']);
   // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301.
   // /about/ 은 2026-12-23부터 suik.me 자체 소개 쪽이라 뺐다 (블로그 소개는 그 안에서 링크)
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({

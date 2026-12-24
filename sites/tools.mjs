@@ -216,7 +216,7 @@ ${g.items.map(item).join('\n')}
   <p>목록 확인일: <time datetime="${UPDATED}">${UPDATED.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1년 $2월 $3일')}</time></p>
 </div>
 </main>
-<footer><div class="wrap"><span>© 2026 suik.me</span><a href="/">처음으로</a><a href="/about/">소개와 운영 원칙</a><a href="https://nalsem.suik.me/">날셈</a><a href="https://mac.suik.me/contact/">문의</a></div></footer>
+<footer><div class="wrap"><span>© 2026 suik.me</span><a href="/">처음으로</a><a href="/about/">소개와 운영 원칙</a><a href="/updates/">업데이트 기록</a><a href="https://nalsem.suik.me/">날셈</a><a href="https://mac.suik.me/contact/">문의</a></div></footer>
 <script>
 (function(){
   var q=document.getElementById('q'),count=document.getElementById('count'),cats=document.getElementById('cats'),t;
