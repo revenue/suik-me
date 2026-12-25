@@ -60,6 +60,7 @@ export const SITES = [
     repo: 'rust-shine',
     build: { cmd: 'npm run build', dist: 'dist' },
     media: { cover: 'marketing/out/cover-landscape-1920x1080.png', video: 'marketing/out/gameplay-landscape-1920x1080.mp4', square: 'marketing/out/cover-square-800x800.png' },
+    howto: '무엇부터 살까: 공략',
     title: 'Rust & Shine',
     en: 'Rust & Shine',
     seoTitle: 'Rust & Shine | 녹 벗기기 복원 방치형 게임, 무료 웹 게임',
@@ -82,7 +83,7 @@ export const SITES = [
       ] },
     ],
     controls: ['누른 채 문지르기 (마우스·터치).', '키보드: 1~5 업그레이드, Q~U 아이템, C 진열장, M 소리, V 차분 모드.'],
-    tips: ['처음엔 패드 크기와 힘을 올리고, 그다음 자동 연마기를 사세요.', '끊지 않고 문질러 콤보를 유지합니다.'],
+    tips: ['Grit(힘)과 Scrap Deals(녹 가루 값)는 값이 두 배여도 먼저 사세요. 나머지는 싼 것부터 삽니다.', '11번째 물건부터는 Lucky Loupe를 물건마다 쓰세요. 다음 물건이 값 3배인 희귀품이 됩니다.', '끊지 않고 문질러 콤보를 유지합니다.'],
     elsewhere: [['GamePix', 'https://www.gamepix.com/play/rust-shine']],
   },
   {

@@ -97,6 +97,7 @@ export const GROUPS = [
     ['https://oneline.suik.me/how-to-play/', '한붓그리기 풀이와 공략', '게임, 판 번호', 'Bend Line과 Room Run 478판의 정답을 한 칸씩.', '벤드라인 룸런 정답 힌트'],
     ['https://gridfit.suik.me/', 'Gridfit', '', '끌어다 놓고 줄을 채워 지우는 블록 퍼즐.', '그리드핏 테트리스'],
     ['https://gridfit.suik.me/how-to-play/', '블록 퍼즐 규칙과 공략', '', '콤보 점수 계산, 작전별 평균 점수, 조각이 나올 확률.', '그리드핏 테트리스 콤보 고득점'],
+    ['https://rustshine.suik.me/how-to-play/', 'Rust & Shine 공략', '업그레이드 단계', '다음에 살 업그레이드와 값보다 더 벌어 주는 아이템.', '러스트 샤인 업그레이드 순서 아이템 추천'],
     ['https://rustshine.suik.me/', 'Rust & Shine', '', '녹슨 물건을 문질러 되살리는 방치형 게임.', '러스트 샤인 청소'],
   ] },
   { id: 'etc', name: '재미와 취미', items: [
