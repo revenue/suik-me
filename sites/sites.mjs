@@ -24,6 +24,7 @@ export const SITES = [
     media: { cover: 'marketing/out/cover-landscape-1920x1080.png', video: 'marketing/out/preview-landscape-1920x1080.mp4', square: 'marketing/out/cover-square-800x800.png' },
     play: 'me.suik.gamtori',
     howto: '윷놀이 규칙과 공략',
+    more: [['/adventure/', '모험 길 30단계 공략']],
     title: '겜토리',
     en: 'Gamtori',
     seoTitle: '겜토리 | 무료 온라인 윷놀이·주사위 보드게임, 설치 없이 바로',

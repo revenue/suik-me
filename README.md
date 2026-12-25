@@ -39,6 +39,7 @@ node scripts/check-live.mjs       # 공개 게임 주소를 빗금 없이/있이
 - Color Stroke 풀이·공략: `sites/howto-colorstroke.mjs`, 판 읽기와 그리기 `sites/colorstroke-board.mjs`. 게임의 판이나 규칙이 바뀌면 `node scripts/colorstroke-stats.mjs <web-game-portals 폴더>`로 풀이와 수치를 다시 만들고 `node --test tests/colorstroke-howto.test.mjs`로 대조한다
 - 한붓그리기 풀이·공략: `sites/howto-oneline.mjs`, 판 읽기와 그리기 `sites/oneline-board.mjs`. 게임의 판이나 규칙이 바뀌면 `node scripts/oneline-stats.mjs <puzzle-apps 폴더> 2000`으로 다시 만들고 `node --test tests/oneline-howto.test.mjs`로 대조한다
 - Rust & Shine 공략: `sites/howto-rustshine.mjs`, 업그레이드 값과 추천 순서 `sites/rustshine-plan.mjs`, 대신 플레이하는 봇 `scripts/rustshine-play.mjs`. 게임 규칙이 바뀌면 `node scripts/rustshine-stats.mjs <rust-shine 폴더>`(약 2분)로 다시 재고 `node --test tests/rustshine-howto.test.mjs`로 대조한다
+- 겜토리 모험 길 공략 `/adventure/`: `sites/howto-adventure.mjs`, 지도 `sites/adventure-map.mjs`. `/how-to-play/`가 아닌 글 쪽은 `build.mjs`의 `EXTRA`에 넣는다. 게임 규칙이 바뀌면 `node scripts/adventure-stats.mjs <boardgame-world 폴더>`(약 1분)로 다시 재고 `node --test tests/adventure-howto.test.mjs`로 대조한다
 - SEO: 빌드가 사이트마다 `robots.txt`·`sitemap.xml`, 구조화 데이터(JSON-LD)를 만들고, 게임 빌드 화면(`/play/` 등)은 `noindex`로 소개 페이지에 검색을 모은다
 - 필요한 도구: Node 22, ImageMagick(`convert`)
 - `prism/`, `deck-asset-os/`는 예전 GitHub Pages 시절 파일로, 배포에 포함하지 않는다.

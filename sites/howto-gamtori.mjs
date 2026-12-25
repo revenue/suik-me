@@ -230,7 +230,7 @@ ${PLANS.map(([k, n]) => `<tr><th scope="row" style="white-space:normal">${n}<spa
 <p class="note">확률과 승률: 겜토리 게임 엔진으로 <time datetime="${UPDATED}">2026년 12월 25일</time> 계산.</p>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 suik.me</span><a href="/">겜토리 소개</a><a href="https://suik.me/tools/">도구 찾기</a><a href="https://suik.me/about/">소개와 운영 원칙</a></div></footer>
+<footer><div class="wrap"><span>© 2026 suik.me</span><a href="/">겜토리 소개</a><a href="/adventure/">모험 길 공략</a><a href="https://suik.me/tools/">도구 찾기</a><a href="https://suik.me/about/">소개와 운영 원칙</a></div></footer>
 <script>
 (()=>{${yutOdds.toString()}
 ${catchOdds.toString()}

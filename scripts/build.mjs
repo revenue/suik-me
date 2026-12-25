@@ -19,6 +19,7 @@ import { howtoGridfit } from '../sites/howto-gridfit.mjs';
 import { howtoColorstroke } from '../sites/howto-colorstroke.mjs';
 import { howtoOneline } from '../sites/howto-oneline.mjs';
 import { howtoRustshine } from '../sites/howto-rustshine.mjs';
+import { howtoAdventure } from '../sites/howto-adventure.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -93,6 +94,8 @@ if (want('suik.me')) {
 const INDEXNOW_KEY = 'de2c9e45d939f5e3972ab8d7abbcc047.txt';
 /** 규칙·공략 쪽이 있는 게임 */
 const HOWTO = { 'gamtori.suik.me': howtoGamtori, 'gridfit.suik.me': howtoGridfit, 'colorstroke.suik.me': howtoColorstroke, 'oneline.suik.me': howtoOneline, 'rustshine.suik.me': howtoRustshine };
+/** 규칙·공략 말고 더 있는 글 쪽 [경로, 만드는 함수] */
+const EXTRA = { 'gamtori.suik.me': [['adventure', howtoAdventure]] };
 /** 게임 사이트의 글 쪽(소개, 규칙·공략)과 검색 파일 */
 function gamePages(dir, s) {
   writeFileSync(join(dir, 'index.html'), s.games ? onelinePage(s) : gamePage(s));
@@ -100,8 +103,13 @@ function gamePages(dir, s) {
     mkdirSync(join(dir, 'how-to-play'), { recursive: true });
     writeFileSync(join(dir, 'how-to-play', 'index.html'), HOWTO[s.host]());
   }
+  const extra = EXTRA[s.host] ?? [];
+  for (const [path, page] of extra) {
+    mkdirSync(join(dir, path), { recursive: true });
+    writeFileSync(join(dir, path, 'index.html'), page());
+  }
   cpSync(join(root, 'landing', INDEXNOW_KEY), join(dir, INDEXNOW_KEY));
-  seoFiles(dir, s.host, HOWTO[s.host] ? ['/', '/how-to-play/'] : ['/']);
+  seoFiles(dir, s.host, ['/', ...(HOWTO[s.host] ? ['/how-to-play/'] : []), ...extra.map(([path]) => `/${path}/`)]);
 }
 for (const s of SITES) {
   if (!want(s.host)) continue;
