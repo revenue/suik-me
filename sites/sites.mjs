@@ -58,6 +58,7 @@ export const SITES = [
     host: 'rustshine.suik.me',
     project: 'suik-rustshine',
     repo: 'rust-shine',
+    play: 'me.suik.rustshine',
     build: { cmd: 'npm run build', dist: 'dist' },
     media: { cover: 'marketing/out/cover-landscape-1920x1080.png', video: 'marketing/out/gameplay-landscape-1920x1080.mp4', square: 'marketing/out/cover-square-800x800.png' },
     title: 'Rust & Shine',
