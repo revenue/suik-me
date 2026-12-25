@@ -28,7 +28,7 @@ export const PIECES = [
   ['큰 꺾임', ['#..', '#..', '###'], 1, ['big']],
 ];
 export const PIECE_TOTAL = PIECES.reduce((a, p) => a + p[2], 0);
-const shape = (rows) => `<svg class="pc" viewBox="0 0 60 36" aria-hidden="true">${rows.flatMap((r, y) => [...r].map((c, x) => (c === '#' ? `<rect x="${x * 12 + 0.5}" y="${y * 12 + 0.5}" width="11" height="11" rx="2"/>` : ''))).join('')}</svg>`;
+const shape = (rows) => `<svg class="pc" viewBox="0 ${rows.length * 6 - 18} 60 36" aria-hidden="true">${rows.flatMap((r, y) => [...r].map((c, x) => (c === '#' ? `<rect x="${x * 12 + 0.5}" y="${y * 12 + 0.5}" width="11" height="11" rx="2"/>` : ''))).join('')}</svg>`;
 
 const PLANS = [
   ['mix', '지울 수 있으면 지우고, 3×3 자리를 남기고, 빈틈없이 붙이기'],
@@ -69,8 +69,8 @@ td.n,th.n{text-align:right;padding-right:0;white-space:nowrap}
 .pc{display:block;width:75px;height:45px}
 .pc rect{fill:var(--accent)}
 .calc{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
-.calc label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;padding:5px 0}
-.calc input[type=range]{width:200px;max-width:100%;height:32px;accent-color:var(--accent)}
+.calc label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;padding:6px 0}
+.calc input[type=range]{grid-column:1/-1;grid-row:2;width:100%;margin:0;height:32px;accent-color:var(--accent)}
 .calc input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 .calc output{font-weight:750}
 .calc .sum{margin:10px 0 0;font-size:20px}
