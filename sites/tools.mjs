@@ -92,6 +92,7 @@ export const GROUPS = [
     ['https://gamtori.suik.me/', '겜토리', '', '윷놀이와 주사위 보드게임. 혼자, 또는 한 기기로 둘이서.', '보드게임 명절 가족'],
     ['https://gamtori.suik.me/how-to-play/', '윷놀이 규칙과 공략', '', '말판 지름길과 칸별로 잡힐 확률, 작전별 승률.', '도개걸윷모 빽도 업기 말판 설날'],
     ['https://colorstroke.suik.me/', 'Color Stroke', '', '물감을 밟으면 선 색이 바뀌는 한붓그리기 퍼즐.', '컬러 스트로크'],
+    ['https://colorstroke.suik.me/how-to-play/', 'Color Stroke 풀이와 공략', '월드, 판 번호', '279판의 풀이를 한 칸씩. 끝나는 칸 찾는 법.', '컬러 스트로크 정답 한붓그리기 색'],
     ['https://oneline.suik.me/', '한붓그리기', '', '꺾임 규칙의 Bend Line과 방을 채우는 Room Run.', '벤드라인 룸런 논리 퍼즐'],
     ['https://gridfit.suik.me/', 'Gridfit', '', '끌어다 놓고 줄을 채워 지우는 블록 퍼즐.', '그리드핏 테트리스'],
     ['https://gridfit.suik.me/how-to-play/', '블록 퍼즐 규칙과 공략', '', '콤보 점수 계산, 작전별 평균 점수, 조각이 나올 확률.', '그리드핏 테트리스 콤보 고득점'],

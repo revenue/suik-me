@@ -92,6 +92,7 @@ export const SITES = [
     build: { cmd: 'npm run build', dist: 'dist' },
     media: { cover: 'marketing/out/cover-landscape-1920x1080.png', video: 'marketing/out/gameplay-landscape-1920x1080.mp4', square: 'marketing/out/cover-square-800x800.png' },
     play: 'me.suik.colorstroke',
+    howto: '279판 풀이와 공략',
     title: 'Color Stroke',
     en: 'Color Stroke',
     seoTitle: 'Color Stroke | 색이 바뀌는 한붓그리기 퍼즐, 무료 웹 게임',
@@ -115,7 +116,7 @@ export const SITES = [
       ] },
     ],
     controls: ['마우스·터치: 시작 칸에서 드래그. 되짚어 끌면 지워지고, 선 위 칸을 누르면 거기까지 잘립니다.', '키보드: 방향키·WASD 그리기, Z·Backspace 되돌리기, R 다시 시작, H 힌트, M 소리, L 레벨 목록, Space·Enter 다음 레벨.'],
-    tips: ['문 앞에서는 어느 물감을 먼저 밟을지 거꾸로 계산해 보세요.', '막히면 되짚어 지우고 다른 순서로 다시 합니다.'],
+    tips: ['문 앞에서는 어느 물감을 먼저 밟을지 거꾸로 계산해 보세요.', '막히면 끝의 한두 칸이 아니라 열 칸 넘게 지우고 다른 길로 가 보세요. 틀린 곳은 대개 훨씬 앞에 있습니다.'],
     elsewhere: [['GamePix', 'https://www.gamepix.com/play/color-stroke'], ['Y8', 'https://y8.com/games/color_stroke']],
   },
   {
