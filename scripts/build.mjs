@@ -6,7 +6,7 @@
 //   node scripts/build.mjs suik.me      하나만
 // 필요: ImageMagick(convert), ffmpeg
 import { execSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SITES } from '../sites/sites.mjs';
 import { gamePage, onelinePage, withAppBar } from '../sites/template.mjs';
@@ -19,6 +19,7 @@ import { howtoGridfit } from '../sites/howto-gridfit.mjs';
 import { howtoColorstroke } from '../sites/howto-colorstroke.mjs';
 import { howtoOneline } from '../sites/howto-oneline.mjs';
 import { howtoRustshine } from '../sites/howto-rustshine.mjs';
+import { effectsFor, withScroll } from '../sites/scroll.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -54,6 +55,15 @@ const CACHE = { headers: [{ source: '/(.*)\\.(jpg|png|mp4|js|css|webp|ogg|mp3|wa
 /** 끝 빗금 없는 /play 는 HTML의 ./assets/… 를 루트에서 찾아 화면이 깨지므로 /play/ 로 보낸다 (utm 쿼리는 Vercel이 유지) */
 const slashRedirects = (slugs) => ({ redirects: slugs.map((p) => ({ source: `/${p}`, destination: `/${p}/`, permanent: true })) });
 
+/** 완성된 글 쪽(첫 화면과 바로 아래 폴더)에 스크롤 효과를 넣는다. 게임 화면과 apps/(개인정보처리방침)는 뺀다 */
+function scrollPages(dir, host, skip) {
+  const subs = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && !skip.includes(d.name)).map((d) => `/${d.name}/`);
+  for (const path of ['/', ...subs]) {
+    const file = join(dir, path, 'index.html');
+    if (existsSync(file)) writeFileSync(file, withScroll(readFileSync(file, 'utf8'), effectsFor(host, path)));
+  }
+}
+
 function fresh(dir) { rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true }); return dir; }
 
 function gameBuild(repoDir, build) {
@@ -85,6 +95,7 @@ if (want('suik.me')) {
       { source: '/:file(rss.xml|sitemap-index.xml|sitemap-0.xml)', destination: 'https://mac.suik.me/:file', statusCode: 301 },
     ],
   }, null, 2));
+  scrollPages(dir, 'suik.me', ['apps']);
   console.log('✓ suik.me');
 }
 
@@ -103,6 +114,7 @@ function gamePages(dir, s) {
   cpSync(join(root, 'landing', INDEXNOW_KEY), join(dir, INDEXNOW_KEY));
   seoFiles(dir, s.host, HOWTO[s.host] ? ['/', '/how-to-play/'] : ['/']);
 }
+const gameDirs = (s) => (s.games ? s.games.map((g) => g.slug) : ['play']);
 for (const s of SITES) {
   if (!want(s.host)) continue;
   // --pages-only: 이미 조립된 .out 의 게임·그림은 그대로 두고 글 쪽만 다시 쓴다 (게임이 공개본과 달라질 걱정이 없다)
@@ -110,6 +122,7 @@ for (const s of SITES) {
     const dir = join(out, s.host);
     if (!(s.games ? s.games.map((g) => g.slug) : ['play']).every((p) => existsSync(join(dir, p, 'index.html')))) throw new Error(`--pages-only 를 쓸 수 없습니다: ${s.host}`);
     gamePages(dir, s);
+    scrollPages(dir, s.host, gameDirs(s));
     console.log('✓', s.host, '(글 쪽만)');
     continue;
   }
@@ -139,5 +152,6 @@ for (const s of SITES) {
     gamePages(dir, s);
   }
   writeFileSync(join(dir, 'vercel.json'), vercelJson({ ...CACHE, ...slashRedirects(s.games ? s.games.map((g) => g.slug) : ['play']) }));
+  scrollPages(dir, s.host, gameDirs(s));
   console.log('✓', s.host);
 }
