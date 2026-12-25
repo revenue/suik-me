@@ -77,6 +77,9 @@ td.n,th.n{text-align:right;padding-right:0;white-space:nowrap}
 .fail td,.fail th{padding:9px 4px;text-align:center;border:1px solid var(--bg)}
 .fail tbody td{border-radius:6px}
 .fail th{font-size:14px;color:var(--mute);white-space:nowrap}
+.pt th{white-space:nowrap}.pt td.n{white-space:normal;word-break:keep-all}
+.fail td{white-space:nowrap}
+@media(max-width:360px){.fail td,.fail th{padding:8px 1px;font-size:13px}}
 [hidden]{display:none!important}
 `;
 
@@ -131,7 +134,7 @@ export function howtoGridfit() {
 </div></section>
 
 <section id="score"><h2>점수는 어떻게 계산하나요?</h2><div>
-<table><tbody>
+<table class="pt"><tbody>
 <tr><th scope="row">놓은 칸</th><td class="n">한 칸에 1점</td></tr>
 <tr><th scope="row">지운 줄</th><td class="n">한 줄에 10점</td></tr>
 <tr><th scope="row">여러 줄을 한 번에</th><td class="n">2줄 +10, 3줄 +30, 4줄 +60</td></tr>
