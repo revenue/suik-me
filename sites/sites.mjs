@@ -125,6 +125,7 @@ export const SITES = [
     build: { cmd: 'npm run build --workspace templates/block-puzzle', dist: 'templates/block-puzzle/dist' },
     media: { cover: 'marketing/gridfit/v1.1/y8/promo-landscape-1920x1080.jpg', video: 'marketing/gridfit/v1.1/y8/gameplay-1280x720.mp4', square: 'marketing/gridfit/icon-80x80.png' },
     play: 'me.suik.gridfit',
+    howto: '블록 퍼즐 규칙과 공략',
     title: 'Gridfit',
     en: 'Gridfit',
     seoTitle: 'Gridfit | 블록 퍼즐 무료 웹 게임, 36단계 여정 모드',
@@ -147,7 +148,7 @@ export const SITES = [
       ] },
     ],
     controls: ['마우스·터치로 조각을 끌어다 놓습니다. 휴대폰에서는 조각이 손가락 위로 떠서 보입니다.', '가로·세로 화면 모두 지원, 진행과 최고 점수는 이 기기에 자동 저장.'],
-    tips: ['큰 조각이 들어갈 빈칸을 늘 남겨 두세요.', '한 줄씩보다 두세 줄을 한 번에 지우는 편이 점수가 큽니다.'],
+    tips: ['큰 조각이 들어갈 빈칸을 늘 남겨 두세요.', '지울 줄이 보이면 바로 지우세요. 콤보를 잇는 편이 여러 줄을 모으는 것보다 점수가 큽니다.'],
     elsewhere: [['itch.io 무료 게임', 'https://needeem.itch.io/gridfit-block-puzzle'], ['게임 소스 템플릿 (개발자용)', 'https://needeem.itch.io/gridfit-html5-block-puzzle-template']],
   },
   {

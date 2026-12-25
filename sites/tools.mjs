@@ -94,6 +94,7 @@ export const GROUPS = [
     ['https://colorstroke.suik.me/', 'Color Stroke', '', '물감을 밟으면 선 색이 바뀌는 한붓그리기 퍼즐.', '컬러 스트로크'],
     ['https://oneline.suik.me/', '한붓그리기', '', '꺾임 규칙의 Bend Line과 방을 채우는 Room Run.', '벤드라인 룸런 논리 퍼즐'],
     ['https://gridfit.suik.me/', 'Gridfit', '', '끌어다 놓고 줄을 채워 지우는 블록 퍼즐.', '그리드핏 테트리스'],
+    ['https://gridfit.suik.me/how-to-play/', '블록 퍼즐 규칙과 공략', '', '콤보 점수 계산, 작전별 평균 점수, 조각이 나올 확률.', '그리드핏 테트리스 콤보 고득점'],
     ['https://rustshine.suik.me/', 'Rust & Shine', '', '녹슨 물건을 문질러 되살리는 방치형 게임.', '러스트 샤인 청소'],
   ] },
   { id: 'etc', name: '재미와 취미', items: [

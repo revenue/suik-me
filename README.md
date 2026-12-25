@@ -35,6 +35,7 @@ node scripts/check-live.mjs       # 공개 게임 주소를 빗금 없이/있이
 - 소개와 운영 원칙 `/about/`: `sites/about.mjs`. 통계·광고 코드, 저장 방식, 계산 기준이 바뀌면 함께 고친다
 - 업데이트 기록 `/updates/`: `sites/updates.mjs`. 공개한 변경 가운데 쓰는 사람이 알아볼 것만 근거 커밋과 함께 맨 위에 더하고 `node scripts/check-updates.mjs`로 확인한다
 - 게임 규칙·공략 `/how-to-play/`: `sites/howto-gamtori.mjs`. 확률 함수는 `sites/yut-odds.mjs`, 작전 승률은 `node scripts/yut-stats.mjs <boardgame-world 폴더>`로 다시 재고(엔진 커밋이 `yut-stats.json`에 남음), `node --test tests/yut-odds.test.mjs`가 게임 엔진과 대조한다. 글만 고쳤으면 `node scripts/build.mjs --pages-only gamtori.suik.me`로 게임 파일을 건드리지 않고 조립한다
+- Gridfit 규칙·공략: `sites/howto-gridfit.mjs`. 수치는 `node scripts/gridfit-stats.mjs <game-templates 폴더> 4000`(약 1분)으로 다시 재고, `node --test tests/gridfit-howto.test.mjs`가 점수·조각 비율을 게임 엔진과 대조한다
 - SEO: 빌드가 사이트마다 `robots.txt`·`sitemap.xml`, 구조화 데이터(JSON-LD)를 만들고, 게임 빌드 화면(`/play/` 등)은 `noindex`로 소개 페이지에 검색을 모은다
 - 필요한 도구: Node 22, ImageMagick(`convert`)
 - `prism/`, `deck-asset-os/`는 예전 GitHub Pages 시절 파일로, 배포에 포함하지 않는다.
