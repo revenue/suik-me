@@ -46,6 +46,7 @@ export const PRODUCTS = [
     ['2026-12-27', NEW, 'Color Stroke 풀이와 공략', '클래식 183판과 새 월드 96판의 풀이를 한 칸씩 볼 수 있습니다. 끝나는 칸을 찾는 법도 정리했습니다.', 'https://colorstroke.suik.me/how-to-play/', 'suik-me:14beda3'],
     ['2026-12-26', NEW, '블록 퍼즐 규칙과 공략', '콤보 점수 계산기와 작전별 평균 점수, 조각이 나올 확률, 여정 단계별 난이도를 정리했습니다.', 'https://gridfit.suik.me/how-to-play/', 'suik-me:b3ad655'],
     ['2026-12-26', FIX, 'Gridfit 소개의 점수 요령', '여러 줄을 모아 지우라고 적혀 있었습니다. 계산해 보니 콤보를 잇는 쪽이 점수가 훨씬 커서 바로잡았습니다.', 'https://gridfit.suik.me/', 'suik-me:b3ad655'],
+    ['2026-12-25', NEW, 'Rust & Shine 안드로이드 앱', 'Google Play에 공개했습니다. 소개 쪽에서 바로 받을 수 있습니다.', 'https://rustshine.suik.me/', 'suik-me:b8e9f8d'],
     ['2026-12-23', FIX, '한붓그리기의 옛 안드로이드 화면', 'Bend Line과 Room Run이 오래된 안드로이드에서 빈 화면으로 뜨던 것을 고쳤습니다.', 'https://oneline.suik.me/', 'puzzle-apps:f197c2d puzzle-apps:47d1672 suik-me:82b68b0'],
     ['2026-12-22', FIX, '게임 주소', '게임 주소를 끝 빗금 없이 열면 화면이 깨지던 것을 고쳤습니다. 다섯 사이트 모두 해당합니다.', '', 'suik-me:c98aec8'],
     ['2026-12-06', NEW, 'Gridfit 공개', '블록을 채워 줄을 지우는 퍼즐입니다.', 'https://gridfit.suik.me/', 'suik-me:f2e06fd'],
