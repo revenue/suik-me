@@ -215,7 +215,7 @@ export function gamePage(s) {
 </section>
 <section class="blk" id="how"><h2 class="rv">${esc(s.title)}, <em>이렇게 플레이</em>해요</h2>
   <div class="cards">${s.sections.map((x) => `<div class="card rv"><h3>${esc(x.h)}</h3><ol>${x.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ol></div>`).join('')}</div>
-  <div class="ctas rv" style="opacity:1;animation:none;justify-content:center;margin-top:34px"><a class="btn p" href="/play/">${play} 규칙 알았으니 플레이</a></div>
+  <div class="ctas rv" style="opacity:1;animation:none;justify-content:center;margin-top:34px"><a class="btn p" href="/play/">${play} 규칙 알았으니 플레이</a>${s.howto ? `<a class="btn g" href="/how-to-play/">${esc(s.howto)} ${arrow}</a>` : ''}</div>
 </section>
 <section class="blk"><div class="two">
   <div class="card rv kbd"><h3>조작</h3><ul>${s.controls.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>

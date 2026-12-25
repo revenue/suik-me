@@ -2,6 +2,7 @@
 // 게임 코드는 각 게임 저장소(비공개)에서 빌드해 가져온다. 저장소 위치: GAMES_DIR(기본 이 저장소의 부모 폴더).
 //   node scripts/build.mjs              모두 (게임 빌드 포함)
 //   node scripts/build.mjs --no-games   소개 페이지·랜딩만 (이미 빌드된 dist를 복사)
+//   node scripts/build.mjs --pages-only gamtori.suik.me   게임·그림은 그대로 두고 글 쪽만
 //   node scripts/build.mjs suik.me      하나만
 // 필요: ImageMagick(convert), ffmpeg
 import { execSync } from 'node:child_process';
@@ -13,6 +14,7 @@ import { renderLanding } from '../sites/landing.mjs';
 import { toolsPage } from '../sites/tools.mjs';
 import { aboutPage } from '../sites/about.mjs';
 import { updatesPage } from '../sites/updates.mjs';
+import { howtoGamtori } from '../sites/howto-gamtori.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -83,8 +85,30 @@ if (want('suik.me')) {
 }
 
 // ---- 게임 사이트 ----
+/** IndexNow 소유 확인 파일 (주소마다 있어야 한다) */
+const INDEXNOW_KEY = 'de2c9e45d939f5e3972ab8d7abbcc047.txt';
+/** 규칙·공략 쪽이 있는 게임 */
+const HOWTO = { 'gamtori.suik.me': howtoGamtori };
+/** 게임 하나짜리 사이트의 글 쪽(소개, 규칙·공략)과 검색 파일 */
+function gamePages(dir, s) {
+  writeFileSync(join(dir, 'index.html'), gamePage(s));
+  if (HOWTO[s.host]) {
+    mkdirSync(join(dir, 'how-to-play'), { recursive: true });
+    writeFileSync(join(dir, 'how-to-play', 'index.html'), HOWTO[s.host]());
+  }
+  cpSync(join(root, 'landing', INDEXNOW_KEY), join(dir, INDEXNOW_KEY));
+  seoFiles(dir, s.host, HOWTO[s.host] ? ['/', '/how-to-play/'] : ['/']);
+}
 for (const s of SITES) {
   if (!want(s.host)) continue;
+  // --pages-only: 이미 조립된 .out 의 게임·그림은 그대로 두고 글 쪽만 다시 쓴다 (게임이 공개본과 달라질 걱정이 없다)
+  if (args.includes('--pages-only')) {
+    const dir = join(out, s.host);
+    if (s.games || !existsSync(join(dir, 'play', 'index.html'))) throw new Error(`--pages-only 를 쓸 수 없습니다: ${s.host}`);
+    gamePages(dir, s);
+    console.log('✓', s.host, '(글 쪽만)');
+    continue;
+  }
   const dir = fresh(join(out, s.host));
   const repo = join(gamesDir, s.repo);
   if (s.games) {
@@ -109,8 +133,7 @@ for (const s of SITES) {
     img(join(repo, s.media.cover), join(dir, 'og.jpg'), '-resize 1200x630^ -gravity center -extent 1200x630 -quality 85');
     img(join(repo, s.media.square), join(dir, 'icon.png'), '-resize 64x64');
     webVideo(join(repo, s.media.video), join(dir, 'preview.mp4'));
-    writeFileSync(join(dir, 'index.html'), gamePage(s));
-    seoFiles(dir, s.host, ['/']);
+    gamePages(dir, s);
   }
   writeFileSync(join(dir, 'vercel.json'), vercelJson({ ...CACHE, ...slashRedirects(s.games ? s.games.map((g) => g.slug) : ['play']) }));
   console.log('✓', s.host);

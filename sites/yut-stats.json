@@ -1,0 +1,33 @@
+{
+  "engine": "boardgame-world:fa4e1b7",
+  "games": 40000,
+  "ai": {
+    "turns": 19.0056,
+    "first": 50.875,
+    "throws": 51.9141,
+    "caught": 4.8311
+  },
+  "solo": {
+    "throws": {
+      "start": 7.4885,
+      "mo": 4.3577,
+      "dwit": 3.2488,
+      "bang": 2.0444,
+      "jji": 2.8359
+    },
+    "hit": {
+      "mo": 39.7004,
+      "dwit": 24.3107,
+      "bang": 29.481
+    }
+  },
+  "plans": {
+    "mix": 87.6,
+    "catch": 72.2325,
+    "stack": 71.44,
+    "fresh": 66,
+    "short": 62.325,
+    "lead": 43.1275,
+    "random": 49.735
+  }
+}
