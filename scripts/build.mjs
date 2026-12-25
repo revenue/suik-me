@@ -17,6 +17,7 @@ import { updatesPage } from '../sites/updates.mjs';
 import { howtoGamtori } from '../sites/howto-gamtori.mjs';
 import { howtoGridfit } from '../sites/howto-gridfit.mjs';
 import { howtoColorstroke } from '../sites/howto-colorstroke.mjs';
+import { howtoOneline } from '../sites/howto-oneline.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -90,10 +91,10 @@ if (want('suik.me')) {
 /** IndexNow 소유 확인 파일 (주소마다 있어야 한다) */
 const INDEXNOW_KEY = 'de2c9e45d939f5e3972ab8d7abbcc047.txt';
 /** 규칙·공략 쪽이 있는 게임 */
-const HOWTO = { 'gamtori.suik.me': howtoGamtori, 'gridfit.suik.me': howtoGridfit, 'colorstroke.suik.me': howtoColorstroke };
-/** 게임 하나짜리 사이트의 글 쪽(소개, 규칙·공략)과 검색 파일 */
+const HOWTO = { 'gamtori.suik.me': howtoGamtori, 'gridfit.suik.me': howtoGridfit, 'colorstroke.suik.me': howtoColorstroke, 'oneline.suik.me': howtoOneline };
+/** 게임 사이트의 글 쪽(소개, 규칙·공략)과 검색 파일 */
 function gamePages(dir, s) {
-  writeFileSync(join(dir, 'index.html'), gamePage(s));
+  writeFileSync(join(dir, 'index.html'), s.games ? onelinePage(s) : gamePage(s));
   if (HOWTO[s.host]) {
     mkdirSync(join(dir, 'how-to-play'), { recursive: true });
     writeFileSync(join(dir, 'how-to-play', 'index.html'), HOWTO[s.host]());
@@ -106,7 +107,7 @@ for (const s of SITES) {
   // --pages-only: 이미 조립된 .out 의 게임·그림은 그대로 두고 글 쪽만 다시 쓴다 (게임이 공개본과 달라질 걱정이 없다)
   if (args.includes('--pages-only')) {
     const dir = join(out, s.host);
-    if (s.games || !existsSync(join(dir, 'play', 'index.html'))) throw new Error(`--pages-only 를 쓸 수 없습니다: ${s.host}`);
+    if (!(s.games ? s.games.map((g) => g.slug) : ['play']).every((p) => existsSync(join(dir, p, 'index.html')))) throw new Error(`--pages-only 를 쓸 수 없습니다: ${s.host}`);
     gamePages(dir, s);
     console.log('✓', s.host, '(글 쪽만)');
     continue;
@@ -126,8 +127,7 @@ for (const s of SITES) {
     img(join(repo, s.games[0].media.icon), join(dir, 'icon.png'), '-resize 64x64');
     const [a, b] = s.games.map((g) => join(repo, g.media.feature));
     execSync(`convert "${a}" "${b}" -resize 1200x -append -gravity center -crop 1200x630+0+0 +repage -quality 85 "${join(dir, 'og.jpg')}"`);
-    writeFileSync(join(dir, 'index.html'), onelinePage(s));
-    seoFiles(dir, s.host, ['/']);
+    gamePages(dir, s);
   } else {
     cpSync(gameBuild(repo, s.build), join(dir, 'play'), { recursive: true });
     tagPlay(join(dir, 'play', 'index.html'), s.host, '/', s.title);

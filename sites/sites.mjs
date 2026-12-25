@@ -161,9 +161,10 @@ export const SITES = [
     seoTitle: '한붓그리기 퍼즐 | Bend Line · Room Run 무료 웹 게임',
     accent: '#2fc48d', bg: '#0d1714', bg2: '#12241f',
     tagline: 'Bend Line · Room Run',
+    howto: '478판 풀이와 공략',
     lead: '모든 칸을 선 하나로 한 번씩 지나는 한붓 논리 퍼즐 두 편. 규칙은 퍼즐마다 하나, 막히면 무료 힌트가 맞는 곳까지 보여 줍니다.',
-    description: '한붓그리기 논리 퍼즐 Bend Line(꺾임·직진 단서)과 Room Run(방 채우기) 280판 이상. 무료 힌트, 가입·설치 없이 브라우저에서 바로 플레이.',
-    stats: [['2', '퍼즐'], ['280+', '수록 판'], ['무료', '힌트·되돌리기']],
+    description: '한붓그리기 논리 퍼즐 Bend Line(꺾임·직진 단서)과 Room Run(방 채우기) 478판. 무료 힌트, 가입·설치 없이 브라우저에서 바로 플레이.',
+    stats: [['2', '퍼즐'], ['478', '수록 판'], ['무료', '힌트·되돌리기']],
     games: [
       {
         slug: 'bend-line', play: 'me.suik.bendline', name: 'Bend Line', sub: 'One Line Logic', color: '#2fa36b', light: '#efe9df',
@@ -171,7 +172,7 @@ export const SITES = [
         media: { feature: 'store/bend-line/out/feature-graphic-1024x500.png', icon: 'store/bend-line/out/icon-512-play.png',
           shots: ['store/bend-line/out/android-1-rule.png', 'store/bend-line/out/android-2-marks.png', 'store/bend-line/out/android-3-hard.png'] },
         rules: ['초록 점에서 시작해 열린 칸을 모두 한 번씩 지납니다.', '코너 표시 칸에서는 반드시 꺾고, 막대 표시 칸에서는 반드시 직진합니다.', '148판(4×4~8×8)에 월드 6개 × 16판. 바람·다리·얼음·등불 번호순·돌문 같은 칸이 나와요.'],
-        tip: '단서 칸의 꺾임과 직진부터 확정하고, 막히면 Check로 어디까지 맞는지 확인하세요.',
+        tip: '판 바깥이나 구멍에 붙은 단서 칸부터 확정하고, 막히면 Check로 어디까지 맞는지 확인하세요.',
       },
       {
         slug: 'room-run', play: 'me.suik.roomrun', name: 'Room Run', sub: 'One Line Rooms', color: '#3a5bd9', light: '#e9edf7',
@@ -179,7 +180,7 @@ export const SITES = [
         media: { feature: 'store/room-run/out/feature-graphic-1024x500.png', icon: 'store/room-run/out/icon-512-play.png',
           shots: ['store/room-run/out/android-1-rule.png', 'store/room-run/out/android-2-rooms.png', 'store/room-run/out/android-3-hard.png'] },
         rules: ['색이 다른 방들로 나뉜 판에서 S부터 E까지 모든 칸을 한 번씩 지납니다.', '방에 들어가면 다 채워야 나갈 수 있고, 한 번 나온 방에는 다시 못 들어갑니다.', '138판에 월드 6개 × 16판. 한쪽 문, 열쇠와 자물쇠, 복도, 승강기, 경비가 나와요.'],
-        tip: '방마다 들어올 곳과 나갈 곳을 먼저 정하세요. E 칸은 반드시 마지막입니다.',
+        tip: '칸보다 방 순서를 먼저 정하세요. 순서가 하나뿐인 판이 절반쯤입니다. E 칸은 반드시 마지막입니다.',
       },
     ],
     controls: ['드래그로 선을 긋습니다. 되돌리기·재시작·힌트는 무료.', '2번 막히면 맞은 곳까지 보여 주고, 6번 막히면 건너뛰기가 열립니다.', '오늘의 퍼즐과 연속 기록이 있고, 진행은 계정 없이 저장됩니다.'],

@@ -272,7 +272,7 @@ ${s.games.map((g) => `<article class="game rv" style="--g:${g.color}">
   </div>
 </article>`).join('')}
 </div></section>
-<section class="blk"><div class="card rv kbd"><h3>공통</h3><ul>${s.controls.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div></section>
+<section class="blk"><div class="card rv kbd"><h3>공통</h3><ul>${s.controls.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>${s.howto ? `<div class="ctas rv" style="opacity:1;animation:none;justify-content:center;margin-top:34px"><a class="btn g" href="/how-to-play/">${esc(s.howto)} ${arrow}</a></div>` : ''}</section>
 ${moreGames(s)}
 ${footer(s)}
 ${SCRIPT}

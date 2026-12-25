@@ -94,6 +94,7 @@ export const GROUPS = [
     ['https://colorstroke.suik.me/', 'Color Stroke', '', '물감을 밟으면 선 색이 바뀌는 한붓그리기 퍼즐.', '컬러 스트로크'],
     ['https://colorstroke.suik.me/how-to-play/', 'Color Stroke 풀이와 공략', '월드, 판 번호', '279판의 풀이를 한 칸씩. 끝나는 칸 찾는 법.', '컬러 스트로크 정답 한붓그리기 색'],
     ['https://oneline.suik.me/', '한붓그리기', '', '꺾임 규칙의 Bend Line과 방을 채우는 Room Run.', '벤드라인 룸런 논리 퍼즐'],
+    ['https://oneline.suik.me/how-to-play/', '한붓그리기 풀이와 공략', '게임, 판 번호', 'Bend Line과 Room Run 478판의 정답을 한 칸씩.', '벤드라인 룸런 정답 힌트'],
     ['https://gridfit.suik.me/', 'Gridfit', '', '끌어다 놓고 줄을 채워 지우는 블록 퍼즐.', '그리드핏 테트리스'],
     ['https://gridfit.suik.me/how-to-play/', '블록 퍼즐 규칙과 공략', '', '콤보 점수 계산, 작전별 평균 점수, 조각이 나올 확률.', '그리드핏 테트리스 콤보 고득점'],
     ['https://rustshine.suik.me/', 'Rust & Shine', '', '녹슨 물건을 문질러 되살리는 방치형 게임.', '러스트 샤인 청소'],
