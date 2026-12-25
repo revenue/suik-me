@@ -4,7 +4,7 @@
 import { GA_ID } from './sites.mjs';
 
 const N = 'https://nalsem.suik.me';
-export const UPDATED = '2026-12-22';
+export const UPDATED = '2026-12-26';
 
 export const GROUPS = [
   { id: 'newyear', name: '새해·설 준비', items: [
@@ -63,6 +63,7 @@ export const GROUPS = [
     [N + '/severance/', '퇴직금 계산기', '입사일, 마지막 근무일, 월급', '평균임금과 예상 퇴직금.', '퇴사'],
     [N + '/insurance/', '4대보험 계산기', '월급', '월급에서 떼는 금액과 사업주가 내는 금액.', '국민연금 건강보험 고용보험 실수령'],
     [N + '/insurance-2027-change/', '2027년 4대보험, 얼마나 더 떼나', '', '2026년 12월과 2027년 1월 공제액 차이.', '인상 요율 국민연금'],
+    [N + '/freelancer-tax/', '프리랜서 3.3% 계산기', '받을 금액, 지급일', '떼는 세금과 실수령액. 2027년 지급분은 2.2%로 계산합니다.', '원천징수 2.2 사업소득 외주 알바 역산'],
     [N + '/daily-worker-tax/', '일용직 세금 계산기', '일당, 일한 날 수', '떼는 세금과 실수령액.', '일당 원천징수 3.3'],
     [N + '/work-contract/', '알바 근로계약서 만들기', '요일별 근무시간, 시급', '법정 기준을 점검한 계약서를 PDF로.', '단시간 표준근로계약서'],
   ] },
