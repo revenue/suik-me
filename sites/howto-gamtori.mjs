@@ -78,6 +78,9 @@ th,td{text-align:left;padding:10px 10px 10px 0;border-top:1px solid var(--line);
 thead th{color:var(--mute);font-size:14px;border-top:0}
 tbody th{font-weight:750;white-space:nowrap}
 td.n,th.n{text-align:right;padding-right:0;white-space:nowrap}
+.aff{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:18px}
+.aff .note{margin-bottom:4px}
+.aff a{display:block;padding:10px 0;font-weight:700}
 .note{color:var(--mute)!important;font-size:15px}
 .board{display:block;max-width:400px;margin:0 0 12px}
 .board svg{display:block;width:100%;height:auto;overflow:visible}
@@ -168,6 +171,8 @@ ${ROUTE_INFO.map(([k, n, t]) => `<tr><th scope="row" style="white-space:normal">
 <li>지나가기만 해서는 잡거나 업지 않습니다.</li>
 </ul>
 <p>겜토리에서는 내 말이 있는 칸에 멈추면 저절로 업힙니다. 문화체육관광부 설명처럼 따로 갈 수 있게 하는 집도 있으니, 모여서 할 때는 먼저 정하세요.</p>
+<aside class="aff"><p class="note">아래 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 구매가 일어나면 suik.me가 일정액의 수수료를 받습니다. 구매 가격은 같습니다.</p>
+<a href="https://link.coupang.com/a/jLhAR0jO0W" target="_blank" rel="sponsored nofollow noopener" onclick="gtag('event','affiliate_click',{page:'gamtori-howto',item:'yut-set'})">집에 윷이 없다면: 쿠팡에서 윷놀이 세트 보기</a></aside>
 </div></section>
 
 <section id="danger"><h2>상대보다 몇 칸 앞이 위험한가요?</h2><div>
