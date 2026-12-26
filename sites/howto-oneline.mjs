@@ -43,7 +43,7 @@ td.n,th.n{text-align:right;padding-right:0;padding-left:8px;white-space:nowrap}
 .view{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
 .pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:14px}
 .pick label{display:grid;gap:4px;color:var(--mute);font-size:15px;max-width:100%}
-.view select,.view input[type=number]{font:inherit;font-size:16px;background:#16261f;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:#fff;max-width:100%;height:44px;box-sizing:border-box}
+.view select,.view input[type=number]{min-height:47px;font:inherit;font-size:16px;background:#16261f;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:#fff;max-width:100%;height:44px;box-sizing:border-box}
 .view input[type=number]{width:88px}
 .view button{font:inherit;font-weight:750;color:#fff;background:#1e3a30;border:0;border-radius:8px;padding:11px 14px;cursor:pointer}
 .view button:hover:not(:disabled){background:#2a5041}
@@ -183,13 +183,16 @@ ${plays('bottom')}
 (()=>{const L=${json(levels)};
 ${readOneline.toString()}
 ${drawOneline.toString()}
-const $=(i)=>document.getElementById(i);let lv,sent=0;$('view').hidden=false;
-function draw(){const k=+$('step').value,n=lv.path.length;$('board').innerHTML=drawOneline(lv,k);$('at').textContent=k===1?'아직 정답을 가렸습니다. 모두 '+n+'칸입니다.':n+'칸 중 '+k+'칸';$('more').disabled=$('full').disabled=k>=n;$('zero').disabled=k===1;
+const $=(i)=>document.getElementById(i);let lv,cur,sent=0;$('view').hidden=false;
+const mate={more:'zero',full:'zero',zero:'more',prev:'next',next:'prev'},dis=(o)=>{const f=document.activeElement;for(const i in o)$(i).disabled=o[i];if(f&&f.disabled&&mate[f.id])$(mate[f.id]).focus({preventScroll:true})};
+function draw(){const k=+$('step').value,n=lv.path.length;$('board').innerHTML=drawOneline(lv,k);$('at').textContent=k===1?'아직 정답을 가렸습니다. 모두 '+n+'칸입니다.':n+'칸 중 '+k+'칸';dis({more:k>=n,full:k>=n,zero:k===1});
 if(k>1&&!sent){sent=1;gtag('event','howto_answer_view',{level_set:$('set').value,level_no:+$('no').value})}}
-function load(){const [g,w]=$('set').value.split('-'),a=L[g][+w],i=Math.min(a.length,Math.max(1,Math.round(+$('no').value)||1));$('no').max=a.length;$('no').value=i;$('prev').disabled=i===1;$('next').disabled=i===a.length;lv=readOneline(a[i-1]);sent=0;$('step').max=lv.path.length;$('step').value=1;draw()}
+/* typing: 번호를 치는 중이면 칸은 두고 그림만 바꾼다. 같은 판이면 다시 그리지 않아야 바로 누른 단추가 밀려나지 않는다 */
+function load(typing){const [g,w]=$('set').value.split('-'),a=L[g][+w],i=Math.min(a.length,Math.max(1,Math.round(+$('no').value)||1));$('no').max=a.length;if(typing!==1)$('no').value=i;dis({prev:i===1,next:i===a.length});const key=$('set').value+i;if(key===cur)return;cur=key;lv=readOneline(a[i-1]);sent=0;$('step').max=lv.path.length;$('step').value=1;draw()}
 const go=(d)=>{$('no').value=+$('no').value+d;load()},to=(v)=>{$('step').value=v;draw()};
-$('set').addEventListener('change',()=>{$('no').value=1;load()});$('no').addEventListener('change',load);$('step').addEventListener('input',draw);
-$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('more').onclick=()=>to(+$('step').value+1);$('full').onclick=()=>to(lv.path.length);$('zero').onclick=()=>to(1);load()})();
+$('set').addEventListener('change',()=>{$('no').value=1;load()});$('no').addEventListener('input',()=>load(1));$('no').addEventListener('change',load);$('step').addEventListener('input',draw);
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('more').onclick=()=>to(+$('step').value+1);$('full').onclick=()=>to(lv.path.length);$('zero').onclick=()=>to(1);load();
+addEventListener('pageshow',()=>{load();draw()})})(); /* 뒤로 가기로 돌아오면 브라우저가 고르기 칸만 되살린다 */
 </script>
 </body>
 </html>

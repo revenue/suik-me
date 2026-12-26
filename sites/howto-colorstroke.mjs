@@ -22,6 +22,8 @@ export const WORLD_TEXT = [
   ['cosmos', '별', 40, '순간이동 칸에 들어가면 짝이 되는 칸으로 나옵니다. 두 칸이 함께 칠해집니다.'],
   ['carnival', '카니발', 52, '두 색이 반씩 든 물감통은 그 두 색을 서로 바꿉니다. 다른 색은 그대로입니다.'],
 ];
+/** 게임 화면에 나오는 월드 이름 */
+const WORLD_EN = { garden: 'Bloom Garden', canyon: 'Windy Canyon', glacier: 'Crystal Glacier', harbor: 'Lantern Harbor', cosmos: 'Star Drift', carnival: 'Prism Carnival' };
 const PLANS = [
   ['all', '아래 셋을 모두 지키기'],
   ['few', '이어 갈 길이 적은 칸부터 가기'],
@@ -50,7 +52,7 @@ td.n{text-align:right;padding-right:0;white-space:nowrap}
 .view{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
 .pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:14px}
 .pick label{display:grid;gap:4px;color:var(--mute);font-size:15px}
-.view select,.view input[type=number]{font:inherit;font-size:16px;color:inherit;background:#1a2638;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:#fff}
+.view select,.view input[type=number]{min-height:47px;font:inherit;font-size:16px;color:inherit;background:#1a2638;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:#fff}
 .view input[type=number]{width:88px}
 .view button{font:inherit;font-weight:750;color:#fff;background:#24324a;border:0;border-radius:8px;padding:11px 14px;cursor:pointer}
 .view button:hover:not(:disabled){background:#31435f}
@@ -110,7 +112,7 @@ export function howtoColorstroke() {
 <noscript><p>풀이 보기는 자바스크립트를 켜야 움직입니다.</p></noscript>
 <div class="view" id="view" hidden>
 <div class="pick">
-<label>월드 <select id="set"><option value="classic">클래식</option>${WORLD_TEXT.map(([id, n]) => `<option value="${id}">${n}</option>`).join('')}</select></label>
+<label>월드 <select id="set"><option value="classic">클래식</option>${WORLD_TEXT.map(([id, n]) => `<option value="${id}">${n} (${WORLD_EN[id]})</option>`).join('')}</select></label>
 <label>판 번호 <input type="number" id="no" min="1" max="${classic}" value="1" inputmode="numeric"></label>
 <div class="btns"><button type="button" id="prev">이전 판</button><button type="button" id="next">다음 판</button></div>
 </div>
@@ -141,7 +143,7 @@ export function howtoColorstroke() {
 <section id="back"><h2>막히면 몇 칸을 지워야 하나요?</h2><div>
 <p>생각보다 많이 지워야 합니다. 막힌 선 ${num(b.count)}개를 되짚어 보니, 풀 수 있던 마지막 자리까지 가운데 값으로 ${b.median}칸을 지워야 했습니다. 세 칸 안쪽만 고쳐서 풀리는 경우는 ${Math.round(b.within3)}%였습니다.</p>
 <p>끝에서 한두 칸씩 바꿔 보고 있다면 열 칸 넘게 지우고 다른 길로 가 보세요.</p>
-<p>어디서 틀렸는지 모르겠으면 힌트를 누르세요. 풀 수 있는 자리까지 선을 되돌린 뒤 다음 세 칸을 보여 줍니다. 대신 별은 두 개까지만 받습니다.</p>
+<p>어디서 틀렸는지 모르겠으면 힌트를 누르세요. 풀 수 있는 자리까지 선을 되돌린 뒤 다음 세 칸을 보여 줍니다. 대신 별은 두 개까지만 받습니다. 힌트는 판마다 세 번이고, 한 번 쓰면 30초를 기다려야 합니다.</p>
 </div></section>
 
 <section id="end"><h2>어디서 끝나는지 미리 알 수 있나요?</h2><div>
@@ -169,10 +171,10 @@ ${ST.bands.map((r) => `<tr><th scope="row">${r.from}~${r.to}번째 판</th><td c
 
 <section id="world"><h2>새 월드에는 어떤 칸이 있나요?</h2><div>
 <table><tbody>
-${WORLD_TEXT.map(([, n, k, t]) => `<tr><th scope="row" class="nw">${n}</th><td>${t} <span class="note">${k}판을 깨면 열립니다.</span></td></tr>`).join('\n')}
+${WORLD_TEXT.map(([id, n, k, t]) => `<tr><th scope="row" class="nw">${n}<br><span class="note" lang="en">${WORLD_EN[id].replace(' ', '<br>')}</span></th><td>${t} <span class="note">${k}판을 깨면 열립니다.</span></td></tr>`).join('\n')}
 </tbody></table>
 <p>깬 판 수가 모자라도 앞 월드를 여덟 판 깨면 다음 월드가 열립니다.</p>
-<p>한 판에서 세 번 막히면 더 긴 힌트가 나오고, 여섯 번 막히면 건너뛸 수 있습니다.</p>
+<p>한 판에서 세 번 막히면 횟수를 쓰지 않는 무료 힌트가 나오고, 네 번째부터는 일곱 칸 이상 보여 줍니다. 여섯 번 막히면 건너뛸 수 있습니다.</p>
 <p><a class="play" href="/play/" onclick="gtag('event','howto_play_click',{placement:'bottom'})">Color Stroke 바로 하기</a></p>
 <p class="note">풀이와 비율: Color Stroke 게임 코드로 <time datetime="${MEASURED[0]}">${MEASURED[1]}</time> 계산.</p>
 </div></section>
@@ -182,13 +184,16 @@ ${WORLD_TEXT.map(([, n, k, t]) => `<tr><th scope="row" class="nw">${n}</th><td>$
 (()=>{const L=${json(levels)};
 ${readLevel.toString()}
 ${drawLevel.toString()}
-const $=(i)=>document.getElementById(i);let lv,sent=0;$('view').hidden=false;
-function draw(){const k=+$('step').value,n=lv.path.length;$('board').innerHTML=drawLevel(lv,k);$('at').textContent=k===1?'아직 풀이를 가렸습니다. 모두 '+n+'칸입니다.':n+'칸 중 '+k+'칸';$('more').disabled=$('full').disabled=k>=n;$('zero').disabled=k===1;
+const $=(i)=>document.getElementById(i);let lv,cur,sent=0;$('view').hidden=false;
+const mate={more:'zero',full:'zero',zero:'more',prev:'next',next:'prev'},dis=(o)=>{const f=document.activeElement;for(const i in o)$(i).disabled=o[i];if(f&&f.disabled&&mate[f.id])$(mate[f.id]).focus({preventScroll:true})};
+function draw(){const k=+$('step').value,n=lv.path.length;$('board').innerHTML=drawLevel(lv,k);$('at').textContent=k===1?'아직 풀이를 가렸습니다. 모두 '+n+'칸입니다.':n+'칸 중 '+k+'칸';dis({more:k>=n,full:k>=n,zero:k===1});
 if(k>1&&!sent){sent=1;gtag('event','howto_answer_view',{level_set:$('set').value,level_no:+$('no').value})}}
-function load(){const a=L[$('set').value],i=Math.min(a.length,Math.max(1,Math.round(+$('no').value)||1));$('no').max=a.length;$('no').value=i;$('prev').disabled=i===1;$('next').disabled=i===a.length;lv=readLevel(a[i-1]);sent=0;$('step').max=lv.path.length;$('step').value=1;draw()}
+/* typing: 번호를 치는 중이면 칸은 두고 그림만 바꾼다. 같은 판이면 다시 그리지 않아야 바로 누른 단추가 밀려나지 않는다 */
+function load(typing){const a=L[$('set').value],i=Math.min(a.length,Math.max(1,Math.round(+$('no').value)||1));$('no').max=a.length;if(typing!==1)$('no').value=i;dis({prev:i===1,next:i===a.length});const key=$('set').value+i;if(key===cur)return;cur=key;lv=readLevel(a[i-1]);sent=0;$('step').max=lv.path.length;$('step').value=1;draw()}
 const go=(d)=>{$('no').value=+$('no').value+d;load()},to=(v)=>{$('step').value=v;draw()};
-$('set').addEventListener('change',()=>{$('no').value=1;load()});$('no').addEventListener('change',load);$('step').addEventListener('input',draw);
-$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('more').onclick=()=>to(+$('step').value+1);$('full').onclick=()=>to(lv.path.length);$('zero').onclick=()=>to(1);load()})();
+$('set').addEventListener('change',()=>{$('no').value=1;load()});$('no').addEventListener('input',()=>load(1));$('no').addEventListener('change',load);$('step').addEventListener('input',draw);
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('more').onclick=()=>to(+$('step').value+1);$('full').onclick=()=>to(lv.path.length);$('zero').onclick=()=>to(1);load();
+addEventListener('pageshow',()=>{load();draw()})})(); /* 뒤로 가기로 돌아오면 브라우저가 고르기 칸만 되살린다 */
 </script>
 </body>
 </html>
