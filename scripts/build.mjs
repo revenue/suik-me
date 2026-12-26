@@ -15,6 +15,7 @@ import { toolsPage } from '../sites/tools.mjs';
 import { aboutPage } from '../sites/about.mjs';
 import { updatesPage } from '../sites/updates.mjs';
 import { phoneNumbersPage } from '../sites/phone-numbers.mjs';
+import { PAGES as SAJANG, sajangHub, sajangPage } from '../sites/sajang.mjs';
 import { howtoGamtori } from '../sites/howto-gamtori.mjs';
 import { howtoGridfit } from '../sites/howto-gridfit.mjs';
 import { howtoColorstroke } from '../sites/howto-colorstroke.mjs';
@@ -57,8 +58,9 @@ const slashRedirects = (slugs) => ({ redirects: slugs.map((p) => ({ source: `/${
 
 /** 완성된 글 쪽(첫 화면과 바로 아래 폴더)에 스크롤 효과를 넣는다. 게임 화면과 apps/(개인정보처리방침)는 뺀다 */
 function scrollPages(dir, host, skip) {
-  const subs = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && !skip.includes(d.name)).map((d) => `/${d.name}/`);
-  for (const path of ['/', ...subs]) {
+  // 두 단계 아래(/sajang/marketing/)까지 돈다
+  const walk = (base) => readdirSync(join(dir, base), { withFileTypes: true }).filter((d) => d.isDirectory() && !(base === '/' && skip.includes(d.name))).flatMap((d) => [`${base}${d.name}/`, ...walk(`${base}${d.name}/`)]);
+  for (const path of ['/', ...walk('/')]) {
     const file = join(dir, path, 'index.html');
     if (existsSync(file)) writeFileSync(file, skipTests(withScroll(readFileSync(file, 'utf8'), effectsFor(host, path))));
   }
@@ -86,7 +88,13 @@ if (want('suik.me')) {
   writeFileSync(join(dir, 'updates', 'index.html'), updatesPage());
   mkdirSync(join(dir, 'phone-numbers'), { recursive: true });
   writeFileSync(join(dir, 'phone-numbers', 'index.html'), phoneNumbersPage());
-  seoFiles(dir, 'suik.me', ['/', '/tools/', '/phone-numbers/', '/about/', '/updates/', '/amigurumi-calculator/']);
+  mkdirSync(join(dir, 'sajang'), { recursive: true });
+  writeFileSync(join(dir, 'sajang', 'index.html'), sajangHub());
+  for (const p of SAJANG) {
+    mkdirSync(join(dir, 'sajang', p.slug), { recursive: true });
+    writeFileSync(join(dir, 'sajang', p.slug, 'index.html'), sajangPage(p));
+  }
+  seoFiles(dir, 'suik.me', ['/', '/tools/', '/sajang/', ...SAJANG.map((p) => `/sajang/${p.slug}/`), '/phone-numbers/', '/about/', '/updates/', '/amigurumi-calculator/']);
   // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301.
   // /about/ 은 2026-12-23부터 suik.me 자체 소개 쪽이라 뺐다 (블로그 소개는 그 안에서 링크)
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({
