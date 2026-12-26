@@ -89,6 +89,15 @@ export const GROUPS = [
     [N + '/wedding-split/', '양가 비용 분담', '항목별 금액, 분담 방식', '양가가 낼 금액과 서로 정산할 금액.', '반반 예단 예물 신혼여행'],
     [N + '/wedding-payment/', '결혼 결제 일정', '업체별 총액, 계약금, 날짜', '다음에 낼 돈과 달마다 나갈 돈.', '잔금 스드메 예산'],
   ] },
+  // 값이 있는 것만 모은 묶음(paid). 개수·제목의 '무료'와 섞이지 않게 따로 센다. 값은 판매 화면에서 확인하고 적는다 (2026-12-26 확인).
+  { id: 'paid', name: '유료 앱과 서비스', paid: true, items: [
+    ['https://cuesand.suik.me/', '무대 타이머 큐샌드', '순서와 시간', '연사 앞 화면에 남은 시간을 띄우고 폰으로 조종합니다. 30분까지 무료, 행사 1회권 9달러, 월 15달러.', '강연 예배 설교 방송 발표 카운트다운 cuesand'],
+    ['https://filmday-henna.vercel.app/?from=suikme', '필름데이', '', '찍는 순간 필름 색이 입혀지는 안드로이드 카메라 앱. 웨딩 필터 포함, 3,300원 한 번 결제.', '필름 카메라 감성 사진 날짜 셀프웨딩'],
+    ['https://suikster0.gumroad.com/l/payroll-leave-2027', '2027 급여대장·연차관리대장 엑셀', '근무 기록, 입사일', '주휴수당, 4대보험, 남은 연차를 직원별로 계산합니다. 두 파일 묶음 13,900원.', '알바 급여 사장 자영업 월급 양식'],
+    ['https://suikster0.gumroad.com/l/szoblx', '결혼 결제 일정·양가 분담 엑셀', '업체별 총액, 결제 날짜', '다음에 낼 돈, 양가 정산, 하객 식대 손익을 한 파일로 봅니다. 9,900원.', '예식장 스드메 웨딩 체크리스트 양식'],
+    ['https://aisleroll.suik.me/', 'AisleRoll (영어)', '앨범 이름, 행사 날짜', '하객이 QR 코드로 결혼식 사진을 올리는 앨범. 사진 50장까지 무료, 그다음 39달러부터.', '웨딩 하객 사진 공유'],
+    ['https://hectoline.suik.me/', 'Hectoline (영어)', '사진이나 스케치', '사진을 타투 스텐실로 바꿔 실제 크기로 인쇄합니다. 편집기는 무료로 열리고, Pro는 월 7.99달러나 한 번 결제 99달러.', '문신 도안 전사지 tattoo stencil'],
+  ] },
   { id: 'games', name: '게임', items: [
     ['https://gamtori.suik.me/', '겜토리', '', '윷놀이와 주사위 보드게임. 혼자, 또는 한 기기로 둘이서.', '보드게임 명절 가족'],
     ['https://gamtori.suik.me/how-to-play/', '윷놀이 규칙과 공략', '', '말판 지름길과 칸별로 잡힐 확률, 작전별 승률.', '도개걸윷모 빽도 업기 말판 설날'],
@@ -113,8 +122,9 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export function toolsPage() {
   const all = GROUPS.flatMap((g) => g.items);
+  const free = GROUPS.filter((g) => !g.paid).flatMap((g) => g.items).length;
   const url = 'https://suik.me/tools/';
-  const title = `도구 찾기: 생활 계산기와 무료 웹 게임 ${all.length}가지 | suik.me`;
+  const title = `도구 찾기: 생활 계산기와 무료 웹 게임 ${free}가지 | suik.me`;
   const desc = '나이, 음력, 연말정산, 월급, 세뱃돈, 전기요금 계산기와 웹 게임을 하려는 일별로 찾으세요. 도구마다 무엇을 넣으면 무엇이 나오는지 적었습니다.';
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', '@id': url, url, name: '도구 찾기', description: desc, inLanguage: 'ko', dateModified: UPDATED, isPartOf: { '@id': 'https://suik.me/#site' },
@@ -158,6 +168,7 @@ a{color:inherit;text-decoration:none}
 .top a{display:inline-block;padding:8px 0;font-weight:800;font-size:18px;letter-spacing:-.02em}
 h1{font-size:clamp(38px,6.4vw,68px);line-height:1.08;letter-spacing:-.05em;font-weight:900;margin:26px 0 12px}
 .lead{margin:0;color:var(--mute);max-width:36em}
+.lead a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .find{margin:26px 0 0;max-width:560px}
 .find label{display:block;font-weight:700;margin-bottom:8px}
 .find input{width:100%;min-height:54px;padding:12px 16px;font:inherit;font-size:18px;color:var(--ink);background:var(--field);border:1px solid #6d6a7a;border-radius:14px}
@@ -199,7 +210,7 @@ footer a:hover{color:var(--ink)}
 <header class="wrap top"><a href="/">suik.me</a></header>
 <main class="wrap">
 <h1>도구 찾기</h1>
-<p class="lead">suik.me의 계산기와 게임 ${all.length}가지를 하려는 일별로 나눴습니다. 모두 브라우저에서 바로 열립니다.</p>
+<p class="lead">suik.me의 계산기와 게임 ${free}가지를 하려는 일별로 나눴습니다. 모두 브라우저에서 바로 열립니다. 값이 있는 앱과 서비스는 <a href="#paid">따로 모았습니다</a>.</p>
 <div class="find" id="find" hidden>
   <label for="q">무엇을 하려고 하나요?</label>
   <input id="q" type="search" autocomplete="off" placeholder="예: 제사, 연차, 퇴직금" aria-describedby="count">
@@ -219,6 +230,7 @@ ${g.items.map(item).join('\n')}
 <div class="note">
   <p>날셈 계산기에 넣은 값은 서버로 보내지 않고 브라우저 안에서 계산합니다. 거래처 지킴이는 알림을 보내려고 사업자번호 목록을 받습니다.</p>
   <p>세금과 급여 계산은 참고용 추정입니다. 기준 연도와 출처는 각 도구 페이지에 적혀 있습니다. 틀린 곳을 찾으면 <a href="https://nalsem.suik.me/contact/">알려 주세요</a>.</p>
+  <p>유료 앱과 서비스의 값은 목록 확인일 기준이고, 결제는 각 판매 화면에서 합니다.</p>
   <p>목록 확인일: <time datetime="${UPDATED}">${UPDATED.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1년 $2월 $3일')}</time></p>
 </div>
 </main>
