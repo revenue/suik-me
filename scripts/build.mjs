@@ -14,6 +14,7 @@ import { renderLanding } from '../sites/landing.mjs';
 import { toolsPage } from '../sites/tools.mjs';
 import { aboutPage } from '../sites/about.mjs';
 import { updatesPage } from '../sites/updates.mjs';
+import { phoneNumbersPage } from '../sites/phone-numbers.mjs';
 import { howtoGamtori } from '../sites/howto-gamtori.mjs';
 import { howtoGridfit } from '../sites/howto-gridfit.mjs';
 import { howtoColorstroke } from '../sites/howto-colorstroke.mjs';
@@ -84,7 +85,9 @@ if (want('suik.me')) {
   writeFileSync(join(dir, 'about', 'index.html'), aboutPage());
   mkdirSync(join(dir, 'updates'), { recursive: true });
   writeFileSync(join(dir, 'updates', 'index.html'), updatesPage());
-  seoFiles(dir, 'suik.me', ['/', '/tools/', '/about/', '/updates/', '/amigurumi-calculator/']);
+  mkdirSync(join(dir, 'phone-numbers'), { recursive: true });
+  writeFileSync(join(dir, 'phone-numbers', 'index.html'), phoneNumbersPage());
+  seoFiles(dir, 'suik.me', ['/', '/tools/', '/phone-numbers/', '/about/', '/updates/', '/amigurumi-calculator/']);
   // Tested on Mac 이전(2026-12-05): 예전 suik.me 글 주소는 mac.suik.me 같은 경로로 301.
   // /about/ 은 2026-12-23부터 suik.me 자체 소개 쪽이라 뺐다 (블로그 소개는 그 안에서 링크)
   writeFileSync(join(dir, 'vercel.json'), JSON.stringify({

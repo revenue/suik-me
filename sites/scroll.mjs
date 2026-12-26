@@ -27,7 +27,7 @@ const CSS = {
 export function effectsFor(host, path) {
   if (host === 'suik.me') {
     if (path === '/') return ['hero', 'intro'];
-    return path === '/about/' || path === '/updates/' ? ['progress', 'heads'] : ['progress'];
+    return ['/about/', '/updates/', '/phone-numbers/'].includes(path) ? ['progress', 'heads'] : ['progress'];
   }
   if (path !== '/') return ['progress', 'heads'];
   return host === 'oneline.suik.me' ? ['progress', 'shots'] : ['progress', 'video'];
