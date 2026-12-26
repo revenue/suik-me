@@ -186,7 +186,7 @@ ${WORLD_TEXT.map(([id, n, k, t]) => `<tr><th scope="row" class="nw">${n}<br><spa
 ${readLevel.toString()}
 ${drawLevel.toString()}
 const $=(i)=>document.getElementById(i);let lv,cur,sent=0;$('view').hidden=false;
-const mate={more:'zero',full:'zero',zero:'more',prev:'next',next:'prev'},dis=(o)=>{const f=document.activeElement;for(const i in o)$(i).disabled=o[i];if(f&&f.disabled&&mate[f.id])$(mate[f.id]).focus({preventScroll:true})};
+const dis=(o)=>{const f=document.activeElement;for(const i in o)$(i).disabled=o[i];if(f&&f.disabled)$('step').focus({preventScroll:true})};
 function draw(){const k=+$('step').value,n=lv.path.length;$('board').innerHTML=drawLevel(lv,k);$('at').textContent=k===1?'아직 풀이를 가렸습니다. 모두 '+n+'칸입니다.':n+'칸 중 '+k+'칸';dis({more:k>=n,full:k>=n,zero:k===1});
 if(k>1&&!sent){sent=1;gtag('event','howto_answer_view',{level_set:$('set').value,level_no:+$('no').value})}}
 /* typing: 번호를 치는 중이면 칸은 두고 그림만 바꾼다. 같은 판이면 다시 그리지 않아야 바로 누른 단추가 밀려나지 않는다 */
