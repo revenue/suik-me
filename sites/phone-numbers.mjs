@@ -11,7 +11,7 @@ export const GROUPS = [
   { id: 'money', name: '돈과 사기', items: [
     { n: '1394', when: '보이스피싱이나 스미싱이 의심될 때', who: '전기통신금융사기 통합대응단', how: '피싱 피해 신고와 상담을 한 번호로 받습니다. 이미 돈을 보냈다면 112나 보낸 은행에 지급정지부터 요청하세요.', note: '2026년 2월부터 대표번호로 운영', src: 'https://www.counterscam112.go.kr/', k: '사기 문자 링크 피싱 계좌 노쇼' },
     { n: '1332', when: '돌아가신 가족의 계좌나 빚을 찾을 때, 불법 사채에 시달릴 때', who: '금융감독원', how: '연결 뒤 2번은 상속인 금융거래 조회, 3번은 불법사금융 피해 상담입니다.', note: '', src: 'https://www.fss.or.kr/fss/s1332/s1332Index/sub.do?menuNo=200037', k: '상속 사망 대출 사채 금감원 은행 보험 민원' },
-    { n: '1375', when: '빚을 갚기 어려워졌을 때', who: '신용회복위원회', how: '이자를 낮추거나 갚는 기간을 늘리는 채무조정을 상담합니다. 2026년 10월에 1600-5500에서 바뀐 번호입니다.', note: '평일 9시~18시', src: 'https://www.ccrs.or.kr/main.do', k: '연체 채무 개인워크아웃 카드값 대출 빚 파산 회생 1600-5500' },
+    { n: '1375', when: '빚을 갚기 어려워졌을 때', who: '신용회복위원회', how: '이자를 낮추거나 갚는 기간을 늘리는 채무조정을 상담합니다. 2026년 10월부터 쓰는 대표번호입니다(전에는 1600-5500).', note: '평일 9시~18시', src: 'https://www.ccrs.or.kr/main.do', k: '연체 채무 개인워크아웃 카드값 대출 빚 파산 회생 1600-5500' },
     { n: '1397', when: '은행 대출이 막혀 정책 대출을 알아볼 때', who: '서민금융진흥원', how: '서민 맞춤 대출과 지원 제도를 안내합니다.', note: '', src: 'https://www.kinfa.or.kr/', k: '햇살론 서민금융 생활비 저신용' },
     { n: '132', when: '변호사를 만나기 전에 법률 문제를 물어볼 때', who: '대한법률구조공단', how: '간단한 법률상담을 전화로 해 줍니다. 복잡한 사건은 방문 상담을 예약하세요.', note: '평일 9시~11시 50분, 13시~17시 50분. 통화료는 거는 사람이 냄', src: 'https://www.klac.or.kr/legalstruct/telephoneConsultation.do', k: '소송 변호사 고소 임대차 이혼 무료 법률' },
     { n: '1372', when: '환불을 거절당했을 때', who: '소비자상담센터', how: '환불, 위약금, 불량품 문제를 상담합니다. 풀리지 않으면 한국소비자원 피해구제로 이어집니다.', note: '평일 9시~18시(12시~13시 쉼). 통화료는 거는 사람이 냄', src: 'https://www.kca.go.kr/odr/pg/ma/cnsutInfo1.do', k: '환불 위약금 헬스장 학원 쇼핑몰 소비자원 반품' },
@@ -128,6 +128,8 @@ export function phoneNumbersPage() {
 .find input{width:100%;min-height:54px;padding:12px 16px;font:inherit;font-size:18px;color:var(--ink);background:#16161f;border:1px solid #6d6a7a;border-radius:14px}
 .find input::placeholder{color:var(--mute);opacity:1}
 .find p{margin:8px 0 0;min-height:1.7em;color:var(--mute);font-size:15px}
+.find .none{color:var(--ink)}
+.none a{padding:12px 2px;font-weight:850;color:var(--accent)}
 .jump{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 28px}
 .jump a{padding:10px 0;text-underline-offset:4px}
 .jump a:hover{color:var(--accent)}
@@ -163,6 +165,7 @@ ${NUMBERS.filter((i) => i.star).map((i) => `<li><a href="#${idOf(i)}"><span>${es
   <label for="q">어떤 일이 생겼나요?</label>
   <input id="q" type="search" autocomplete="off" placeholder="예: 견인, 환불, 치매" aria-describedby="count">
   <p id="count" role="status"></p>
+  <p class="none" id="none" role="status" hidden>맞는 번호가 없습니다. 위험하거나 학대가 의심되면 <a href="tel:112">112</a>, 아프면 <a href="tel:119">119</a>에 거세요. 그 밖에는 더 짧은 낱말로 찾거나 <a href="tel:110">110</a>에 물어보세요.</p>
 </div>
 <nav class="jump" id="jump" aria-label="상황별로 보기">${GROUPS.map((g) => `<a href="#${g.id}">${esc(g.name)}</a>`).join('')}</nav>
 
@@ -200,7 +203,8 @@ ${g.items.map(item).join('\n')}
     var words=q.value.split(/\\s+/).map(norm).filter(Boolean),n=0;
     secs.forEach(function(s){var m=0;s.rows.forEach(function(r){var ok=words.every(function(w){return r.text.indexOf(w)>=0});r.el.hidden=!ok;if(ok)m++});s.el.hidden=!m;n+=m});
     $('jump').hidden=$('pick').hidden=!!words.length;
-    count.textContent=!words.length?'':n?n+'개를 찾았습니다.':'맞는 번호가 없습니다. 위험하거나 학대가 의심되면 112, 아프면 119에 거세요. 그 밖에는 더 짧은 낱말로 찾거나 110에 물어보세요.';
+    count.textContent=words.length&&n?n+'개를 찾았습니다.':'';
+    $('none').hidden=!words.length||!!n;
   }
   $('find').hidden=false;
   q.addEventListener('input',run);
