@@ -11,7 +11,7 @@ test('효과는 지원 브라우저·화면·움직임 허용 안에서만 켜�
   assert.throws(() => withScroll(page, ['없음']));
 });
 test('쪽마다 1~3개, transform·opacity(와 모서리)만 움직이고 스크롤 이벤트를 쓰지 않는다', () => {
-  for (const [host, path] of [['suik.me', '/'], ['suik.me', '/tools/'], ['suik.me', '/about/'], ['gamtori.suik.me', '/'], ['gamtori.suik.me', '/adventure/'], ['oneline.suik.me', '/']]) {
+  for (const [host, path] of [['suik.me', '/'], ['suik.me', '/tools/'], ['suik.me', '/about/'], ['suik.me', '/phone-numbers/'], ['gamtori.suik.me', '/'], ['gamtori.suik.me', '/adventure/'], ['oneline.suik.me', '/']]) {
     const e = effectsFor(host, path), h = withScroll(page, e);
     assert.ok(e.length >= 1 && e.length <= 3, host + path);
     for (const k of h.match(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})+\}/g)) for (const p of k.matchAll(/[{;]([a-z-]+):/g)) assert.ok(['transform', 'opacity', 'border-radius'].includes(p[1]), p[1]);

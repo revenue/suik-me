@@ -4,7 +4,7 @@
 import { GA_ID } from './sites.mjs';
 
 const N = 'https://nalsem.suik.me';
-export const UPDATED = '2026-12-26';
+export const UPDATED = '2026-12-27';
 
 export const GROUPS = [
   { id: 'newyear', name: '새해·설 준비', items: [
@@ -82,6 +82,7 @@ export const GROUPS = [
     [N + '/bulky-waste/', '대형폐기물 스티커 값', '사는 지역, 버릴 물건', '수수료 합계와 무료로 버릴 수 있는 가전.', '가구 버리기 매트리스 소파 이사'],
     [N + '/wallpaper-paint/', '도배·페인트 양', '방 크기, 문과 창문 수', '벽지 롤 수나 페인트 통 수.', '셀프 인테리어'],
     [N + '/tv-size/', 'TV 크기와 거리', '소파에서 TV까지 거리', '거리에 맞는 TV 인치.', '인치 거실'],
+    ['https://suik.me/phone-numbers/', '알아 두면 쓸모 있는 전화번호', '', '고속도로 무료 견인, 층간소음 상담, 폐가전 수거처럼 상황별로 걸 곳.', '콜센터 신고 상담 민원 견인 층간소음 환불 치매'],
     [N + '/camping-power/', '캠핑 파워뱅크 사용시간', '파워뱅크 용량, 쓸 기기', '몇 시간 쓸 수 있는지, 얼마나 큰 용량이 필요한지.', '차박 전기매트 배터리'],
   ] },
   { id: 'wedding', name: '결혼 준비', items: [
