@@ -17,6 +17,7 @@ import { updatesPage } from '../sites/updates.mjs';
 import { howtoGamtori } from '../sites/howto-gamtori.mjs';
 import { howtoGridfit } from '../sites/howto-gridfit.mjs';
 import { effectsFor, withScroll } from '../sites/scroll.mjs';
+import { skipTests } from '../sites/ga.mjs';
 
 const today = new Date().toISOString().slice(0, 10);
 /** 검색엔진용 robots.txt와 sitemap.xml */
@@ -57,7 +58,7 @@ function scrollPages(dir, host, skip) {
   const subs = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && !skip.includes(d.name)).map((d) => `/${d.name}/`);
   for (const path of ['/', ...subs]) {
     const file = join(dir, path, 'index.html');
-    if (existsSync(file)) writeFileSync(file, withScroll(readFileSync(file, 'utf8'), effectsFor(host, path)));
+    if (existsSync(file)) writeFileSync(file, skipTests(withScroll(readFileSync(file, 'utf8'), effectsFor(host, path))));
   }
 }
 
