@@ -19,7 +19,7 @@ import { howtoGridfit } from '../sites/howto-gridfit.mjs';
 import { effectsFor, withScroll } from '../sites/scroll.mjs';
 import { skipTests } from '../sites/ga.mjs';
 
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }); // 한국 날짜. UTC로 쓰면 오전 9시 전 조립이 하루 전으로 적힌다
 /** 검색엔진용 robots.txt와 sitemap.xml */
 function seoFiles(dir, host, paths) {
   writeFileSync(join(dir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: https://${host}/sitemap.xml\n`);
