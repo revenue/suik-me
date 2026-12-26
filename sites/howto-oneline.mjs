@@ -44,6 +44,7 @@ td.n,th.n{text-align:right;padding-right:0;padding-left:8px;white-space:nowrap}
 .pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:14px}
 .pick label{display:grid;gap:4px;color:var(--mute);font-size:15px;max-width:100%}
 .view select,.view input[type=number]{min-height:47px;font:inherit;font-size:16px;background:#16261f;border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:#fff;max-width:100%;height:44px;box-sizing:border-box}
+.view select{height:47px}
 .view input[type=number]{width:88px}
 .view button{font:inherit;font-weight:750;color:#fff;background:#1e3a30;border:0;border-radius:8px;padding:11px 14px;cursor:pointer}
 .view button:hover:not(:disabled){background:#2a5041}
