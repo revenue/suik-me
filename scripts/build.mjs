@@ -21,8 +21,9 @@ import { howtoOneline } from '../sites/howto-oneline.mjs';
 import { howtoRustshine } from '../sites/howto-rustshine.mjs';
 import { howtoAdventure } from '../sites/howto-adventure.mjs';
 import { effectsFor, withScroll } from '../sites/scroll.mjs';
+import { skipTests } from '../sites/ga.mjs';
 
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }); // 한국 날짜. UTC로 쓰면 오전 9시 전 조립이 하루 전으로 적힌다
 /** 검색엔진용 robots.txt와 sitemap.xml */
 function seoFiles(dir, host, paths) {
   writeFileSync(join(dir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: https://${host}/sitemap.xml\n`);
@@ -61,7 +62,7 @@ function scrollPages(dir, host, skip) {
   const subs = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && !skip.includes(d.name)).map((d) => `/${d.name}/`);
   for (const path of ['/', ...subs]) {
     const file = join(dir, path, 'index.html');
-    if (existsSync(file)) writeFileSync(file, withScroll(readFileSync(file, 'utf8'), effectsFor(host, path)));
+    if (existsSync(file)) writeFileSync(file, skipTests(withScroll(readFileSync(file, 'utf8'), effectsFor(host, path))));
   }
 }
 
