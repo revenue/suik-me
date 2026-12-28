@@ -172,7 +172,7 @@ export const SITES = [
         build: { cmd: 'APP=bend-line TARGET=web npx vite build', dist: 'apps/bend-line/dist-web' },
         media: { feature: 'store/bend-line/out/feature-graphic-1024x500.png', icon: 'store/bend-line/out/icon-512-play.png',
           shots: ['store/bend-line/out/android-1-rule.png', 'store/bend-line/out/android-2-marks.png', 'store/bend-line/out/android-3-hard.png'] },
-        rules: ['초록 점에서 시작해 열린 칸을 모두 한 번씩 지납니다.', '코너 표시 칸에서는 반드시 꺾고, 막대 표시 칸에서는 반드시 직진합니다.', '148판(4×4~8×8)에 월드 6개 × 16판. 바람·다리·얼음·등불 번호순·돌문 같은 칸이 나와요.'],
+        rules: ['초록 점에서 시작해 열린 칸을 모두 한 번씩 지납니다.', '코너 표시 칸에서는 반드시 꺾고, 막대 표시 칸에서는 반드시 직진합니다.', '148판(가장 큰 판 8×8)에 월드 6개 × 16판. 바람·다리·얼음·등불 번호순·돌문 같은 칸이 나와요.'],
         tip: '판 바깥이나 구멍에 붙은 단서 칸부터 확정하고, 막히면 Check로 어디까지 맞는지 확인하세요.',
       },
       {

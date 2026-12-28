@@ -16,7 +16,7 @@ const num = (v) => Math.round(v).toLocaleString('en-US');
 // [게임 화면에 나오는 월드 이름, 새 칸 설명]. 첫 줄은 처음 월드
 export const WORLDS = {
   bend: [['Paper Garden', ''], ['Breezy Shore', '바람 칸에서는 화살표 쪽으로만 나갈 수 있습니다.'], ['Canal Town', '다리는 가로로 한 번, 세로로 한 번 곧게 지납니다.'], ['Frost Lake', '얼음에 들어가면 끝까지 곧게 미끄러집니다. 얼음은 지나지 않아도 됩니다.'], ['Lantern Night', '등불은 1번부터 차례대로 지납니다.'], ['Moss Ruins', '돌문에 들어가면 짝이 되는 문으로 나옵니다.'], ['Clockwork Loft', '숫자 칸은 곧게 지나야 하고, 그 곧은 구간의 길이가 숫자와 같아야 합니다. 꺾이는 칸도 셉니다.']],
-  room: [['Pastel House', ''], ['Harbor Inn', '화살표가 있는 문은 그 방향으로만 지납니다.'], ['Old Manor', '열쇠를 먼저 지나야 같은 번호의 자물쇠 칸에 들어갑니다.'], ['Glass Garden', '복도는 다 채우지 않고 나가도 되고 다시 들어와도 됩니다.'], ['Sky Hotel', '승강기에 타면 짝이 되는 승강기에서 내립니다.'], ['Gear Works', '발판을 밟을 때마다 모든 덧문이 열리거나 닫힙니다.'], ['Night Museum', '경비는 선이 한 칸 갈 때마다 정해진 길을 한 칸 걷습니다. 경비가 있는 칸에는 들어갈 수 없습니다.']],
+  room: [['Pastel House', ''], ['Harbor Inn', '화살표가 있는 문은 그 방향으로만 지납니다.'], ['Old Manor', '열쇠를 먼저 지나야 같은 번호의 자물쇠 칸에 들어갑니다.'], ['Glass Garden', '복도는 다 채우지 않고 나가도 되고 다시 들어와도 됩니다.'], ['Sky Hotel', '승강기에 타면 짝이 되는 승강기에서 내립니다.'], ['Gear Works', '발판을 밟을 때마다 모든 덧문이 열리거나 닫힙니다.'], ['Night Museum', '경비는 선이 한 칸 갈 때마다 정해진 길을 한 칸 걷습니다. 경비가 있는 칸에는 들어갈 수 없고, 경비와 자리를 맞바꿀 수도 없습니다.']],
 };
 export const GATES = [8, 20, 36, 55, 80, 110];
 const PLANS = [['few', '이어 갈 길이 적은 칸부터 가기'], ['split', '빈칸을 두 덩어리로 가르지 않기만'], ['random', '아무 데나 가기']];
@@ -160,7 +160,7 @@ ${plays('top')}
 <section id="back"><h2>막히면 몇 칸을 지워야 하나요?</h2><div>
 <p>Bend Line은 많이 지워야 합니다. 막힌 선 ${num(b.back.count)}개를 정답과 견주니, 처음 틀린 곳까지 가운데 값으로 ${b.back.median}칸이었습니다. 끝의 세 칸 안에서 틀린 경우는 ${Math.round(b.back.within3)}%뿐입니다.</p>
 <p>Room Run은 가운데 값이 ${r.back.median}칸이고, 세 칸 안에서 틀린 경우가 ${Math.round(r.back.within3)}%입니다. 지금 방과 바로 앞 방부터 다시 보세요.</p>
-<p>Check를 누르면 어디까지 맞았는지 보여 줍니다. Compass는 Bend Line에서 끝나는 칸을, Room Run에서 지금 방의 나가는 문을 알려 줍니다. 처음에 세 개씩 있고 판을 깨면 다시 생깁니다.</p>
+<p>Check를 누르면 어디까지 맞았는지 보여 줍니다. Compass는 Bend Line에서 끝나는 칸을, Room Run에서 지금 방의 나가는 문을 알려 줍니다. 처음에 세 개씩 있고, 두 판을 깰 때마다 둘 중 하나가 번갈아 생깁니다.</p>
 <table><caption>한 번도 지우지 않고 처음 월드를 푼 비율</caption><thead><tr><td></td><th scope="col" class="n">Bend Line</th><th scope="col" class="n">Room Run</th></tr></thead><tbody>
 ${PLANS.map(([k, n]) => `<tr><th scope="row">${n}</th><td class="n">${b.plans[k].toFixed(1)}%</td><td class="n">${r.plans[k].toFixed(1)}%</td></tr>`).join('\n')}
 </tbody></table>
