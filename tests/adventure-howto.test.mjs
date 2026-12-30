@@ -62,6 +62,6 @@ test('밧줄은 맨 앞이 아니라 바로 앞 내 등불 자리로 당긴다',
   assert.equal(A.ropePair(g, 0).to, mid);
 });
 test('쪽이 온전하다', () => {
-  assert.doesNotMatch(html, /undefined|NaN|—/);
+  assert.doesNotMatch(html, /undefined|NaN|—|맨 앞 등불 곁/);
   for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(m[1]);
 });

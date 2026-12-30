@@ -178,7 +178,7 @@ ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<tr><th scope="row">${n}칸</th><td cl
 </div></section>
 
 <section id="item"><h2>어떤 아이템이 좋은가요?</h2><div>
-<p>밧줄입니다. 맨 뒤 등불을 바로 앞 내 등불 곁으로 당기고, 아직 출발하지 않은 등불도 당겨 옵니다. 판 위에 내 등불이 하나뿐이고 그 등불이 멀리 갔을 때 이득이 가장 큽니다.</p>
+<p>밧줄입니다. 맨 뒤 등불을 바로 앞 내 등불 곁으로 당기고, 아직 출발하지 않은 등불도 당겨 옵니다. 판 위에 내 등불이 하나뿐이고 그 등불이 멀리 갔을 때 이득이 큽니다.</p>
 <table><caption>하나를 쥐고 시작했을 때 승률 변화</caption><tbody>
 ${ITEMS.map(([id, n, t]) => `<tr><th scope="row">${n}<span class="note">${t}</span></th><td class="n">${gain(ST.items[id])}</td></tr>`).join('\n')}
 </tbody></table>
