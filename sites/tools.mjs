@@ -4,7 +4,7 @@
 import { GA_ID } from './sites.mjs';
 
 const N = 'https://nalsem.suik.me';
-export const UPDATED = '2026-12-27';
+export const UPDATED = '2026-12-30';
 
 export const GROUPS = [
   { id: 'newyear', name: '새해·설 준비', items: [

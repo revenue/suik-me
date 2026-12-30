@@ -31,7 +31,7 @@ export const ITEMS = [
   ['shield', '부적', '가장 앞선 등불이 다음 내 차례까지 잡히지 않습니다.'],
   ['pouch', '복주머니', '고른 값을 두 배로 만듭니다.'],
   ['lamp', '청사초롱', '가려진 값을 드러내고 잠시 안개를 걷습니다.'],
-  ['boots', '나막신', '이번 차례에 길의 방해를 모두 무시합니다.'],
+  ['boots', '나막신', '이번 차례에 길의 방해를 모두 무시합니다. ? 칸은 그대로입니다.'],
   ['drum', '북소리', '가장 앞선 상대를 3칸 물러나게 합니다.'],
   ['reroll', '다시 던지기', '고른 값을 다시 던집니다.'],
   ['plus', '짚신', '고른 값을 2 늘립니다.'],
@@ -148,14 +148,14 @@ export function howtoAdventure() {
 <div class="go" id="go" hidden><button type="button" id="prev" aria-label="앞 단계">‹</button><select id="pick" aria-label="단계 고르기">${S.map((s) => `<option value="${s.id}">${s.id}단계 ${REGIONS[s.theme][0]}${s.boss ? ' 우두머리' : ''}</option>`).join('')}</select><button type="button" id="next" aria-label="다음 단계">›</button></div>
 <div class="map" id="svg">${mapSvg(ST.boards[s1.board], s1)}</div>
 <div id="info" aria-live="polite"><p>1단계: ${setup(s1)}. 승률 ${r0(s1.order)}%, 별을 노리면 별 3개 ${r0(s1.star)}%.</p></div>
-<p class="note">출은 출발, 노란 테두리는 지름길 입구입니다. 빨간 칸은 방해, ?는 함정, 초록 칸(보)은 아이템 보따리입니다. 방해와 보따리 자리는 다시 해도 바뀌지 않습니다.</p>
+<p class="note">출은 출발, 노란 테두리는 지름길 입구, 점선은 흔들다리입니다. 빨간 칸은 방해, ?는 함정, 초록 칸(보)은 아이템 보따리입니다. 방해와 보따리 자리는 다시 해도 바뀌지 않습니다.</p>
 </div></section>
 
 <section id="plan"><h2>어떤 등불을 움직여야 하나요?</h2><div>
 <p>던질 때마다 위에서부터 보고, 처음 맞는 것을 고르세요.</p>
 <ol>
 <li>상대를 잡을 수 있으면 잡습니다. 한 번 더 던집니다.</li>
-<li>역풍, 늪, ? 칸에 멈추는 수는 뺍니다.</li>
+<li>역풍, 늪, 물이 찬 밀물, ? 칸에 멈추거나 순라꾼과 마주치는 수는 뺍니다.</li>
 <li>내 등불끼리 업을 수 있으면 업습니다.</li>
 <li>지름길 입구에 정확히 멈춥니다.</li>
 <li>상대 바로 앞에 서 있는 등불을 옮깁니다.</li>
@@ -178,7 +178,7 @@ ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<tr><th scope="row">${n}칸</th><td cl
 </div></section>
 
 <section id="item"><h2>어떤 아이템이 좋은가요?</h2><div>
-<p>밧줄입니다. 아직 출발하지 않은 등불을 맨 앞 등불 곁으로 바로 당길 수 있습니다. 앞 등불이 멀리 갔을 때 쓸수록 이득이 큽니다.</p>
+<p>밧줄입니다. 맨 뒤 등불을 바로 앞 내 등불 곁으로 당기고, 아직 출발하지 않은 등불도 당겨 옵니다. 판 위에 내 등불이 하나뿐이고 그 등불이 멀리 갔을 때 이득이 가장 큽니다.</p>
 <table><caption>하나를 쥐고 시작했을 때 승률 변화</caption><tbody>
 ${ITEMS.map(([id, n, t]) => `<tr><th scope="row">${n}<span class="note">${t}</span></th><td class="n">${gain(ST.items[id])}</td></tr>`).join('\n')}
 </tbody></table>
@@ -205,7 +205,7 @@ ${Object.entries(REGIONS).map(([k, [n, rival]]) => `<h3>${n} <span class="note">
 ${S.filter((s) => s.theme === k).map((s) => `<tr><th scope="row">${s.id}${s.boss ? '<span class="note">우두머리</span>' : ''}</th><td>${setup(s)}<span class="note">${hz(s) || '방해 없음'}${s.start.length ? ` / 시작 아이템 ${s.start.map(itemName).join(', ')}` : ''}</span></td><td class="n">${r0(s.order)}%</td></tr>`).join('\n')}
 </tbody></table>`).join('\n')}
 <h3>자꾸 지면</h3>
-<p>같은 단계에서 두 번 이어 지면 그다음부터 게임이 조금씩 쉬워집니다. 상대가 약해지고, 더 지면 내 등불이 앞에서 출발합니다. 별은 깎이지 않습니다. 여섯 번 이어 지면 그 단계를 무료로 건너뛸 수 있습니다.</p>
+<p>같은 단계에서 두 번 이어 지면 그다음부터 게임이 조금씩 쉬워집니다. 상대가 약해지고, 더 지면 내 등불이 앞에서 출발합니다. 별은 깎이지 않습니다. 여섯 번 이어 지면 그 단계를 무료로 건너뛸 수 있습니다(마지막 30단계는 빼고).</p>
 <p><a class="play" href="/play/" onclick="gtag('event','howto_play_click',{placement:'adventure_bottom'})">모험 길 하러 가기</a></p>
 <p class="note">승률: 겜토리 게임 엔진으로 <time datetime="${MEASURED[0]}">${MEASURED[1]}</time> 측정. 연패했을 때의 도움은 뺐습니다.</p>
 </div></section>

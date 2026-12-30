@@ -55,6 +55,12 @@ test('글에 적은 비교가 측정값과 맞는다', () => {
   for (let r = 0; r < 6; r++) assert.ok(ST.stages[r * 5 + 3].order < ST.stages[r * 5].order - 8);
   for (let r = 1; r < 6; r++) assert.ok(ST.stages[r * 5].order > ST.stages[r * 5 - 2].order + 8);
 });
+test('밧줄은 맨 앞이 아니라 바로 앞 내 등불 자리로 당긴다', () => {
+  const g = A.newGame(G.stageOf(14), 'x'), far = g.board.dist.map((d, n) => [d, n]).filter(([, n]) => A.onBoard(n)).sort((a, b) => a[0] - b[0]);
+  const lead = far[2][1], mid = far.at(-3)[1];
+  g.pos[0] = [lead, mid, ...g.pos[0].slice(2).map(() => A.HOME)];
+  assert.equal(A.ropePair(g, 0).to, mid);
+});
 test('쪽이 온전하다', () => {
   assert.doesNotMatch(html, /undefined|NaN|—/);
   for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(m[1]);
